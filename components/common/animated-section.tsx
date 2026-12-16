@@ -3,46 +3,53 @@
 import { motion } from "framer-motion";
 import { ReactNode } from "react";
 
+import {
+  MOTION_EASE,
+  MotionVariantName,
+  motionVariantsMap,
+} from "@/lib/motion";
+
 interface AnimatedSectionProps {
   children: ReactNode;
   className?: string;
   delay?: number;
   direction?: "up" | "down" | "left" | "right";
+  variant?: MotionVariantName;
   id?: string;
 }
+
+const directionToVariant: Record<
+  NonNullable<AnimatedSectionProps["direction"]>,
+  MotionVariantName
+> = {
+  up: "fadeUp",
+  down: "fadeUp",
+  left: "slideLeft",
+  right: "slideRight",
+};
 
 export const AnimatedSection = ({
   children,
   className = "",
   delay = 0,
   direction = "up",
+  variant,
   id,
 }: AnimatedSectionProps) => {
-  const directionOffset = {
-    up: { y: 50 },
-    down: { y: -50 },
-    left: { x: 50 },
-    right: { x: -50 },
-  };
-
-  const initialOffset = directionOffset[direction];
+  const chosenVariant = variant ?? directionToVariant[direction];
+  const baseVariants = motionVariantsMap[chosenVariant];
 
   return (
     <motion.div
       id={id}
       className={className}
-      initial={{ opacity: 0, ...initialOffset }}
-      whileInView={{
-        opacity: 1,
-        x: 0,
-        y: 0,
-        transition: {
-          duration: 0.8,
-          delay,
-          ease: "easeOut" as const,
-        },
-      }}
-      viewport={{ once: true, margin: "-100px" }}
+      initial="hidden"
+      whileInView="visible"
+      variants={baseVariants}
+      transition={
+        delay > 0 ? { duration: 0.45, delay, ease: MOTION_EASE } : undefined
+      }
+      viewport={{ once: true, amount: 0.12 }}
     >
       {children}
     </motion.div>

@@ -1,20 +1,19 @@
 "use client";
 
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
+import React, { useRef } from "react";
 
 import { AnimatedSection } from "@/components/common/animated-section";
 import { Icons } from "@/components/common/icons";
-import { Button } from "@/components/ui/button";
 import { ExperienceInterface } from "@/config/experience";
 
-// Helper function to extract year from date
 const getYearFromDate = (date: Date): string => {
   return new Date(date).getFullYear().toString();
 };
 
-// Helper function to get duration text
 const getDurationText = (
   startDate: Date,
   endDate: Date | "Present"
@@ -22,7 +21,7 @@ const getDurationText = (
   const startYear = getYearFromDate(startDate);
   const endYear =
     typeof endDate === "string" ? "Present" : getYearFromDate(endDate);
-  return `${startYear} - ${endYear}`;
+  return `${startYear} – ${endYear}`;
 };
 
 interface TimelineProps {
@@ -30,7 +29,20 @@ interface TimelineProps {
 }
 
 const Timeline: React.FC<TimelineProps> = ({ experiences }) => {
-  // Sort experiences by date (most recent first)
+  const containerRef = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start 80%", "end 60%"],
+  });
+
+  const lineScaleY = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
   const sortedExperiences = [...experiences].sort((a, b) => {
     const dateA = a.endDate === "Present" ? new Date() : a.endDate;
     const dateB = b.endDate === "Present" ? new Date() : b.endDate;
@@ -38,77 +50,132 @@ const Timeline: React.FC<TimelineProps> = ({ experiences }) => {
   });
 
   return (
-    <div className="space-y-4">
-      {sortedExperiences.map((experience, index) => (
-        <AnimatedSection
-          key={experience.id}
-          delay={0.1 * (index + 1)}
-          direction="up"
-        >
-          <div className="w-full p-4 sm:p-6 bg-background border border-border rounded-lg transition-all duration-300">
-            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-              <div className="flex items-start gap-4 flex-1 min-w-0">
-                {experience.logo && (
-                  <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-lg border-2 border-border overflow-hidden bg-white flex-shrink-0">
-                    <Image
-                      src={experience.logo}
-                      alt={experience.company}
-                      width={64}
-                      height={64}
-                      className="w-full h-full object-contain p-2"
-                    />
-                  </div>
-                )}
-                <div className="flex-1 min-w-0">
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                    <h3 className="text-lg sm:text-xl font-bold text-foreground">
-                      {experience.position}
-                    </h3>
-                    <span className="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-primary/10 text-primary border border-primary/20 w-fit">
-                      {getDurationText(
-                        experience.startDate,
-                        experience.endDate
+    <div
+      ref={containerRef}
+      className="relative mx-auto max-w-4xl space-y-5 pl-6"
+    >
+      {/* Static subtle track */}
+      <span
+        aria-hidden="true"
+        className="absolute bottom-4 left-2 top-4 w-px bg-border/50"
+      />
+      {/* Animated scroll-drawn line */}
+      <motion.span
+        aria-hidden="true"
+        style={
+          shouldReduceMotion
+            ? undefined
+            : { scaleY: lineScaleY, originY: 0 }
+        }
+        className="absolute bottom-4 left-2 top-4 w-px bg-primary"
+      />
+
+      {sortedExperiences.map((experience, index) => {
+        const visibleSkills = experience.skills.slice(0, 4);
+        const extraCount = Math.max(0, experience.skills.length - 4);
+
+        return (
+          <AnimatedSection
+            key={experience.id}
+            delay={0.08 * index}
+            variant="fadeUp"
+            className="relative"
+          >
+            {/* Animated timeline marker */}
+            <motion.span
+              aria-hidden="true"
+              initial={shouldReduceMotion ? false : { scale: 0, opacity: 0 }}
+              whileInView={{ scale: 1, opacity: 1 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{
+                type: "spring",
+                stiffness: 340,
+                damping: 20,
+                delay: 0.08 * index,
+              }}
+              className="absolute -left-[22px] top-6 h-3 w-3 rounded-full border-2 border-primary bg-background ring-4 ring-background"
+            />
+
+            <article className="group rounded-xl border border-border/80 bg-card p-4 text-card-foreground shadow-sm transition-all duration-200 hover:border-primary/40 hover:shadow-md sm:p-5">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                <div className="flex min-w-0 flex-1 items-start gap-3.5">
+                  {experience.logo && (
+                    <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-border/80 bg-white p-1.5">
+                      <Image
+                        src={experience.logo}
+                        alt={experience.company}
+                        width={48}
+                        height={48}
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-base font-semibold text-foreground sm:text-lg">
+                        {experience.position}
+                      </h3>
+                      <span className="inline-flex items-center rounded-md border border-primary/20 bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+                        {getDurationText(
+                          experience.startDate,
+                          experience.endDate
+                        )}
+                      </span>
+                    </div>
+
+                    <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground sm:text-sm">
+                      <span className="font-medium text-foreground/85">
+                        {experience.company}
+                      </span>
+                      {experience.companyUrl && (
+                        <a
+                          href={experience.companyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Visit ${experience.company}`}
+                          className="text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                          <Icons.externalLink className="h-3.5 w-3.5" />
+                        </a>
                       )}
-                    </span>
+                      <span>•</span>
+                      <span>{experience.location}</span>
+                    </div>
+
+                    <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                      {experience.description[0]}
+                    </p>
+
+                    <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                      {visibleSkills.map((skill) => (
+                        <span
+                          key={skill}
+                          className="inline-flex items-center rounded-md border border-border/70 bg-muted/60 px-2 py-0.5 text-[11px] font-medium text-foreground/80"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                      {extraCount > 0 && (
+                        <span className="inline-flex items-center rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                          +{extraCount}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-sm font-medium text-muted-foreground">
-                      {experience.company}
-                    </span>
-                    {experience.companyUrl && (
-                      <a
-                        href={experience.companyUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-muted-foreground hover:text-foreground transition-colors"
-                      >
-                        <Icons.externalLink className="w-4 h-4" />
-                      </a>
-                    )}
-                  </div>
-                  <p className="text-sm text-muted-foreground mb-2">
-                    {experience.location}
-                  </p>
-                  <p className="text-sm text-muted-foreground line-clamp-2">
-                    {experience.description[0]}
-                  </p>
                 </div>
-              </div>
-              <Button
-                variant="outline"
-                size="sm"
-                className="rounded-lg w-full sm:w-auto"
-                asChild
-              >
-                <Link href={`/experience/${experience.id}`}>
-                  View Details
-                  <Icons.chevronRight className="ml-2 h-4 w-4" />
+
+                <Link
+                  href={`/experience/${experience.id}`}
+                  className="inline-flex shrink-0 items-center gap-1 self-start rounded-lg border border-border/80 bg-background px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                >
+                  <span>View Details</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </Link>
-              </Button>
-            </div>
-          </div>
-        </AnimatedSection>
-      ))}
+              </div>
+            </article>
+          </AnimatedSection>
+        );
+      })}
     </div>
   );
 };

@@ -22,53 +22,63 @@ export default function FeaturedProjectTabs({
     return true;
   });
 
+  const qaCount = projects.filter((p) =>
+    p.category.includes("QA & Testing")
+  ).length;
+  const backendCount = projects.filter((p) =>
+    p.category.includes("Backend")
+  ).length;
+
   return (
     <div className="w-full space-y-6">
       {/* Category Filter Pills */}
       <div className="flex justify-center">
-        <div className="inline-flex p-1 bg-background/80 backdrop-blur-sm border border-border rounded-xl shadow-sm gap-1">
+        <div className="inline-flex flex-wrap justify-center gap-1 rounded-xl border border-border/80 bg-background/90 p-1 shadow-sm">
           <button
+            type="button"
             onClick={() => setFilter("all")}
             className={cn(
-              "px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all",
+              "rounded-lg px-3.5 py-1.5 text-xs font-medium transition-all sm:text-sm",
               filter === "all"
-                ? "bg-primary text-primary-foreground shadow"
+                ? "bg-primary text-primary-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground"
             )}
           >
-            All Featured ({projects.length})
+            All ({projects.length})
           </button>
           <button
+            type="button"
             onClick={() => setFilter("qa")}
             className={cn(
-              "px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all",
+              "rounded-lg px-3.5 py-1.5 text-xs font-medium transition-all sm:text-sm",
               filter === "qa"
-                ? "bg-primary text-primary-foreground shadow"
+                ? "bg-primary text-primary-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground"
             )}
           >
-            QA &amp; Automation
+            QA &amp; Automation ({qaCount})
           </button>
           <button
+            type="button"
             onClick={() => setFilter("backend")}
             className={cn(
-              "px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all",
+              "rounded-lg px-3.5 py-1.5 text-xs font-medium transition-all sm:text-sm",
               filter === "backend"
-                ? "bg-primary text-primary-foreground shadow"
+                ? "bg-primary text-primary-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground"
             )}
           >
-            Backend Systems
+            Backend ({backendCount})
           </button>
         </div>
       </div>
 
       {/* Grid of Projects */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto w-full items-stretch">
+      <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-stretch gap-5 md:grid-cols-2">
         {filteredProjects.map((project, index) => (
           <AnimatedSection
             key={project.id}
-            delay={0.08 * (index + 1)}
+            delay={0.05 * index}
             direction="up"
             className="h-full w-full min-w-0"
           >
@@ -79,4 +89,3 @@ export default function FeaturedProjectTabs({
     </div>
   );
 }
-

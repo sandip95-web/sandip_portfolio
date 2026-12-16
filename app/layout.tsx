@@ -1,11 +1,14 @@
 import "./globals.css";
 
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { MotionConfig } from "framer-motion";
 import localFont from "next/font/local";
 import Script from "next/script";
 
 import { AIChatWidget } from "@/components/common/ai-chat-widget";
 import { Analytics } from "@/components/common/analytics";
+import { CustomCursor } from "@/components/common/custom-cursor";
+import { InitialQALoader } from "@/components/common/qa-loading-screen";
 import { ThemeProvider } from "@/components/common/theme-provider";
 import { Toaster } from "@/components/ui/toaster";
 import { siteConfig } from "@/config/site";
@@ -122,23 +125,20 @@ export default function RootLayout({ children }: RootLayoutProps) {
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
-          themes={[
-            "light",
-            "dark",
-            "retro",
-            "cyberpunk",
-            "paper",
-            "aurora",
-            "synthwave",
-          ]}
+          defaultTheme="light"
+          enableSystem={false}
+          storageKey="sandip-portfolio-theme"
+          themes={["light", "dark", "paper", "retro"]}
         >
-          {children}
-          <AIChatWidget />
-          <Analytics />
-          <Toaster />
-          <ModalProvider />
+          <MotionConfig reducedMotion="user">
+            <CustomCursor />
+            <InitialQALoader />
+            {children}
+            <AIChatWidget />
+            <Analytics />
+            <Toaster />
+            <ModalProvider />
+          </MotionConfig>
         </ThemeProvider>
       </body>
       {GA_ID && <GoogleAnalytics gaId={GA_ID} />}

@@ -3,12 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/config/site";
 
 export default function ResumePage() {
   const [hasRedirected, setHasRedirected] = useState(false);
-  const resumeLink =
-    process.env.NEXT_PUBLIC_RESUME_LINK ||
-    "https://drive.google.com/file/d/1Vn76dYJeMgjw1ojhxFVZ7jJTWh7q04_w/view?usp=sharing";
+  const resumeLink = siteConfig.links.resume;
 
   useEffect(() => {
     if (resumeLink && resumeLink !== "your_resume_link") {

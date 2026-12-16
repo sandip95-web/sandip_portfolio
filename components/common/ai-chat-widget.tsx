@@ -130,9 +130,9 @@ export function AIChatWidget() {
     {
       id: "initial-welcome",
       role: "assistant",
-      content: `👋 Hi! I'm **Sandeep Maharjan's AI Assistant**.
+      content: `Hi! I'm **Sandeep Maharjan's AI Assistant**.
 
-I can answer any questions about his **Backend Development experience**, **Software QA & testing competencies**, **projects (Gripas CRM, Tiya, Silver6)**, or how to contact him.
+I can answer questions about his **Software QA & Playwright automation work**, **Backend Development experience**, **projects (OpenCart QA, Gripas CRM, Tiya App, Silver6)**, or how to reach him.
 
 What would you like to know?`,
       timestamp: formatTime(new Date()),
@@ -215,7 +215,7 @@ What would you like to know?`,
       {
         id: `welcome-${Date.now()}`,
         role: "assistant",
-        content: `👋 Conversation reset! How can I help you regarding Sandeep's skills or projects?`,
+        content: `Conversation reset! How can I help you regarding Sandeep's QA or backend experience?`,
         timestamp: formatTime(new Date()),
       },
     ]);

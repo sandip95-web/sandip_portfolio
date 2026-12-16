@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import {
   Award,
   Building,
@@ -17,136 +18,156 @@ import {
   languagesList,
   referencesList,
 } from "@/config/education";
+import { fadeUp, staggerContainer } from "@/lib/motion";
 
 export const EducationSection: React.FC = () => {
   return (
-    <div className="space-y-10 w-full">
-      {/* Top Grid: Education & Certifications */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 w-full">
+    <div className="w-full space-y-8">
+      {/* Top Grid: Formal Education & Training/Achievements */}
+      <div className="grid w-full grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Education Column */}
-        <div className="space-y-4">
-          <div className="flex items-center gap-2 mb-4">
-            <GraduationCap className="w-6 h-6 text-primary" />
-            <h3 className="font-heading text-xl font-bold">Formal Education</h3>
-          </div>
-          <div className="space-y-4">
-            {educationList.map((item, index) => (
-              <div
-                key={index}
-                className="rounded-lg border bg-card p-5 transition-all hover:shadow-md"
-              >
-                <div className="flex justify-between items-start gap-2">
-                  <h4 className="font-bold text-base text-foreground">
-                    {item.degree}
-                  </h4>
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary shrink-0">
-                    {item.year}
-                  </span>
-                </div>
-                <p className="text-sm text-muted-foreground mt-1">
-                  {item.institution}
-                </p>
-                <div className="mt-3 flex items-center gap-2 text-xs font-semibold text-primary">
-                  <span>Score: {item.score}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Certifications & Achievements Column */}
-        <div className="space-y-4">
-          <div className="flex items-center gap-2 mb-4">
-            <Award className="w-6 h-6 text-primary" />
-            <h3 className="font-heading text-xl font-bold">
-              Certifications &amp; Achievements
+        <div className="space-y-3.5">
+          <div className="flex items-center gap-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <GraduationCap className="h-4 w-4" />
+            </div>
+            <h3 className="font-heading text-lg font-semibold text-foreground">
+              Formal Education
             </h3>
           </div>
-          <div className="space-y-4">
-            {achievementsList.map((item, index) => (
-              <div
-                key={index}
-                className="rounded-lg border bg-card p-5 transition-all hover:shadow-md"
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            className="space-y-3"
+          >
+            {educationList.map((item) => (
+              <motion.div
+                variants={fadeUp}
+                key={item.degree}
+                className="rounded-xl border border-border/80 bg-card p-4 shadow-sm transition-all duration-200 hover:border-primary/40 hover:shadow-md"
               >
-                <div className="flex justify-between items-start gap-2">
-                  <h4 className="font-bold text-base text-foreground">
-                    {item.title}
+                <div className="flex items-start justify-between gap-2">
+                  <h4 className="text-sm font-semibold text-foreground sm:text-base">
+                    {item.degree}
                   </h4>
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-secondary text-secondary-foreground shrink-0">
+                  <span className="shrink-0 rounded-md border border-primary/20 bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">
                     {item.year}
                   </span>
                 </div>
-                <p className="text-xs font-medium text-primary mt-1">
+                <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
+                  {item.institution}
+                </p>
+                <p className="mt-2 text-xs font-medium text-foreground/85">
+                  Result: {item.score}
+                </p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+
+        {/* Training, Certifications & Achievements Column */}
+        <div className="space-y-3.5">
+          <div className="flex items-center gap-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <Award className="h-4 w-4" />
+            </div>
+            <h3 className="font-heading text-lg font-semibold text-foreground">
+              Training &amp; Certifications
+            </h3>
+          </div>
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            className="space-y-3"
+          >
+            {achievementsList.map((item) => (
+              <motion.div
+                variants={fadeUp}
+                key={item.title}
+                className="rounded-xl border border-border/80 bg-card p-4 shadow-sm transition-all duration-200 hover:border-primary/40 hover:shadow-md"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <h4 className="text-sm font-semibold text-foreground sm:text-base">
+                    {item.title}
+                  </h4>
+                  <span className="shrink-0 rounded-md border border-border bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                    {item.year}
+                  </span>
+                </div>
+                <p className="mt-0.5 text-xs font-medium text-primary">
                   {item.issuer}
                 </p>
-                <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
+                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                   {item.description}
                 </p>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
 
-      {/* Bottom Grid: Mentor References & Languages */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 w-full pt-2">
-        {/* Professional & Mentor References (Spans 2 columns on lg) */}
-        <div className="lg:col-span-2 space-y-4">
-          <div className="flex items-center gap-2 mb-2">
-            <UserCheck className="w-6 h-6 text-primary" />
-            <h3 className="font-heading text-xl font-bold">
-              Professional &amp; Mentor References
-            </h3>
+      {/* Bottom Grid: Mentor Reference & Languages */}
+      <div className="grid w-full grid-cols-1 gap-6 lg:grid-cols-3">
+        {/* Mentor Reference */}
+        <div className="space-y-3.5 lg:col-span-2">
+          <div className="flex items-center gap-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <UserCheck className="h-4 w-4" />
+            </div>
+            <div>
+              <h3 className="font-heading text-lg font-semibold text-foreground">
+                Mentor Reference
+              </h3>
+            </div>
           </div>
-          <p className="text-xs text-muted-foreground -mt-2">
-            Industry mentor reference from the TechAxis Software QA Training program.
-          </p>
 
-          <div className="space-y-4">
-            {referencesList.map((ref, index) => (
+          <div className="space-y-3">
+            {referencesList.map((ref) => (
               <div
-                key={index}
-                className="rounded-xl border bg-card/80 backdrop-blur-sm p-6 shadow-sm transition-all hover:shadow-md border-primary/20"
+                key={ref.email}
+                className="rounded-xl border border-border/80 bg-card p-4 shadow-sm transition-all duration-200 hover:border-primary/40 hover:shadow-md sm:p-5"
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
                   <div>
-                    <h4 className="font-bold text-lg text-foreground flex items-center gap-2">
-                      {ref.name}
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                        Verified QA Mentor
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h4 className="text-base font-semibold text-foreground">
+                        {ref.name}
+                      </h4>
+                      <span className="inline-flex items-center rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                        {ref.relationship}
                       </span>
-                    </h4>
-                    <p className="text-sm font-medium text-primary mt-0.5 flex items-center gap-1.5">
-                      <Building className="w-4 h-4" />
+                    </div>
+                    <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-muted-foreground sm:text-sm">
+                      <Building className="h-3.5 w-3.5 text-primary" />
                       {ref.role} — {ref.company}
                     </p>
                   </div>
-                  <span className="text-xs text-muted-foreground bg-muted px-2.5 py-1 rounded-md self-start sm:self-auto font-medium">
+                  <span className="self-start rounded-md border border-border/70 bg-muted/60 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
                     {ref.location}
                   </span>
                 </div>
 
-                <div className="inline-block mt-2 px-2.5 py-1 rounded bg-secondary/80 text-[11px] font-medium text-secondary-foreground">
-                  {ref.relationship}
-                </div>
-
-                <p className="text-xs sm:text-sm text-muted-foreground mt-3 leading-relaxed">
+                <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">
                   {ref.description}
                 </p>
 
-                <div className="mt-4 pt-4 border-t border-border flex flex-wrap items-center gap-4 text-xs font-medium">
+                <div className="mt-3.5 flex flex-wrap items-center gap-3 border-t border-border/60 pt-3 text-xs font-medium">
                   <a
                     href={`tel:${ref.phone}`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-border/70 bg-muted/50 px-3 py-1.5 text-foreground transition-colors hover:border-primary/40 hover:text-primary"
                   >
-                    <Phone className="w-3.5 h-3.5" />
+                    <Phone className="h-3.5 w-3.5 text-primary" />
                     <span>{ref.phone}</span>
                   </a>
                   <a
                     href={`mailto:${ref.email}`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-border/70 bg-muted/50 px-3 py-1.5 text-foreground transition-colors hover:border-primary/40 hover:text-primary"
                   >
-                    <Mail className="w-3.5 h-3.5" />
+                    <Mail className="h-3.5 w-3.5 text-primary" />
                     <span>{ref.email}</span>
                   </a>
                 </div>
@@ -155,26 +176,27 @@ export const EducationSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Languages (Spans 1 column on lg) */}
-        <div className="space-y-4">
-          <div className="flex items-center gap-2 mb-2">
-            <Globe className="w-6 h-6 text-primary" />
-            <h3 className="font-heading text-xl font-bold">Languages</h3>
+        {/* Languages */}
+        <div className="space-y-3.5">
+          <div className="flex items-center gap-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <Globe className="h-4 w-4" />
+            </div>
+            <h3 className="font-heading text-lg font-semibold text-foreground">
+              Languages
+            </h3>
           </div>
-          <p className="text-xs text-muted-foreground -mt-2">
-            Communication proficiency across languages.
-          </p>
 
-          <div className="space-y-3">
-            {languagesList.map((lang, index) => (
+          <div className="space-y-2.5">
+            {languagesList.map((lang) => (
               <div
-                key={index}
-                className="rounded-lg border bg-card p-4 transition-all hover:shadow-sm flex items-center justify-between"
+                key={lang.language}
+                className="flex items-center justify-between rounded-xl border border-border/80 bg-card px-4 py-3 shadow-sm transition-colors hover:border-primary/40"
               >
-                <span className="font-semibold text-sm text-foreground">
+                <span className="text-sm font-medium text-foreground">
                   {lang.language}
                 </span>
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20">
+                <span className="rounded-md border border-border/70 bg-muted/70 px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
                   {lang.proficiency}
                 </span>
               </div>
