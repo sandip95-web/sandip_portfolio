@@ -30,7 +30,7 @@ export function RotatingRole() {
   }
 
   return (
-    <span className="inline-flex min-h-[1.75rem] items-center justify-center overflow-hidden">
+    <span className="inline-flex h-7 sm:h-8 items-center justify-center overflow-hidden">
       <AnimatePresence mode="wait">
         <motion.span
           key={ROLES[index]}
@@ -38,7 +38,7 @@ export function RotatingRole() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-block font-semibold text-primary"
+          className="inline-block whitespace-nowrap font-semibold text-primary"
         >
           {ROLES[index]}
         </motion.span>

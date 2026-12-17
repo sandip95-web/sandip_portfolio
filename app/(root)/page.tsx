@@ -106,10 +106,10 @@ export default function IndexPage() {
           <AnimatedText
             as="div"
             delay={0.22}
-            className="mt-3 flex flex-wrap items-center justify-center gap-2 text-base sm:text-lg md:text-xl"
+            className="mt-3 flex flex-col items-center justify-center gap-0.5 text-base sm:flex-row sm:gap-2 sm:text-lg md:text-xl"
           >
             <RotatingRole />
-            <span className="text-muted-foreground/60">•</span>
+            <span className="hidden text-muted-foreground/60 sm:inline">•</span>
             <span className="text-sm font-medium text-muted-foreground sm:text-base">
               QA &amp; Backend Engineering
             </span>
