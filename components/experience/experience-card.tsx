@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -33,10 +34,21 @@ export const ExperienceCard: React.FC<ExperienceCardProps> = ({
   const extraCount = Math.max(0, experience.skills.length - 3);
 
   return (
-    <article className="group flex h-full flex-col justify-between rounded-xl border border-border/80 bg-card p-4 text-card-foreground shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md sm:p-5">
+    <motion.article
+      whileHover={{ y: -4 }}
+      whileTap={{ scale: 0.99 }}
+      transition={{ type: "spring", stiffness: 340, damping: 24 }}
+      className="group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-border/80 bg-card p-4 text-card-foreground shadow-sm transition-colors duration-200 hover:border-primary/50 hover:shadow-lg sm:p-5"
+    >
+      {/* Top gradient accent on hover */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-primary/0 via-primary/75 to-primary/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      />
+
       <div className="flex items-start gap-3.5">
         {experience.logo && (
-          <div className="h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-border/80 bg-white p-1.5">
+          <div className="h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-border/80 bg-white p-1.5 shadow-sm transition-transform duration-300 group-hover:scale-105">
             <Image
               src={experience.logo}
               alt={experience.company}
@@ -49,7 +61,7 @@ export const ExperienceCard: React.FC<ExperienceCardProps> = ({
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-1.5">
-              <h3 className="truncate text-base font-semibold text-foreground sm:text-lg">
+              <h3 className="truncate text-base font-semibold text-foreground transition-colors group-hover:text-primary sm:text-lg">
                 {experience.position}
               </h3>
               {experience.companyUrl && (
@@ -85,7 +97,7 @@ export const ExperienceCard: React.FC<ExperienceCardProps> = ({
             {visibleSkills.map((skill) => (
               <span
                 key={skill}
-                className="inline-flex items-center rounded-md border border-border/70 bg-muted/60 px-2 py-0.5 text-[11px] font-medium text-foreground/80"
+                className="inline-flex items-center rounded-md border border-border/70 bg-muted/60 px-2 py-0.5 text-[11px] font-medium text-foreground/80 transition-colors group-hover:border-primary/25"
               >
                 {skill}
               </span>
@@ -105,10 +117,10 @@ export const ExperienceCard: React.FC<ExperienceCardProps> = ({
           className="inline-flex items-center gap-1 text-xs font-semibold text-primary transition-colors hover:text-primary/80"
         >
           <span>View Details</span>
-          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1.5" />
         </Link>
       </div>
-    </article>
+    </motion.article>
   );
 };
 

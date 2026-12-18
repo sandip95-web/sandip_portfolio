@@ -12,14 +12,16 @@ export function CustomCursor() {
   const shouldReduceMotion = useReducedMotion();
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
-  const [isPointer, setIsPointer] = useState(false);
+  const [cursorMode, setCursorMode] = useState<"default" | "pointer" | "view">(
+    "default"
+  );
   const [isPressed, setIsPressed] = useState(false);
 
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
 
-  const ringX = useSpring(cursorX, { stiffness: 360, damping: 28, mass: 0.4 });
-  const ringY = useSpring(cursorY, { stiffness: 360, damping: 28, mass: 0.4 });
+  const trailX = useSpring(cursorX, { stiffness: 320, damping: 26, mass: 0.45 });
+  const trailY = useSpring(cursorY, { stiffness: 320, damping: 26, mass: 0.45 });
 
   useEffect(() => {
     if (shouldReduceMotion || typeof window === "undefined") return;
@@ -37,10 +39,20 @@ export function CustomCursor() {
       setVisible(true);
 
       const target = e.target as HTMLElement | null;
-      const interactive = target?.closest(
-        'a, button, [role="button"], input, textarea, select, label, [data-cursor="pointer"]'
-      );
-      setIsPointer(Boolean(interactive));
+      if (
+        target?.closest('[data-cursor="view"]') &&
+        !target.closest("a, button")
+      ) {
+        setCursorMode("view");
+      } else if (
+        target?.closest(
+          'a, button, [role="button"], input, textarea, select, label, [data-cursor="pointer"]'
+        )
+      ) {
+        setCursorMode("pointer");
+      } else {
+        setCursorMode("default");
+      }
     };
 
     const handleMouseLeave = () => setVisible(false);
@@ -66,42 +78,75 @@ export function CustomCursor() {
 
   if (!enabled || shouldReduceMotion) return null;
 
+  const isView = cursorMode === "view";
+  const isPointer = cursorMode === "pointer";
+
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden"
     >
-      {/* Outer spring ring */}
+      {/* Trailing Precision Reticle / View Badge */}
       <motion.div
         style={{
-          x: ringX,
-          y: ringY,
+          x: trailX,
+          y: trailY,
           translateX: "-50%",
           translateY: "-50%",
         }}
         animate={{
           opacity: visible ? 1 : 0,
-          scale: isPressed ? 0.85 : isPointer ? 1.45 : 1,
+          scale: isPressed ? 0.82 : isPointer ? 1.25 : 1,
+          rotate: isPointer ? 45 : 0,
         }}
-        transition={{ duration: 0.15 }}
-        className="fixed left-0 top-0 h-8 w-8 rounded-full border border-primary/50 bg-primary/[0.06] backdrop-blur-[1px]"
-      />
+        transition={{ type: "spring", stiffness: 360, damping: 24 }}
+        className="fixed left-0 top-0 flex items-center justify-center"
+      >
+        {isView ? (
+          <div className="flex h-7 items-center justify-center rounded-full border border-primary/60 bg-primary px-3 text-[10px] font-semibold tracking-wider text-primary-foreground shadow-md">
+            VIEW
+          </div>
+        ) : (
+          <div className="relative h-8 w-8">
+            {/* Soft radial halo */}
+            <span className="absolute inset-0 rounded-full bg-primary/10 blur-[3px]" />
+            {/* 4 Precision Corner Brackets */}
+            <span className="absolute left-0 top-0 h-2 w-2 border-l-2 border-t-2 border-primary/70 rounded-tl-[2px]" />
+            <span className="absolute right-0 top-0 h-2 w-2 border-r-2 border-t-2 border-primary/70 rounded-tr-[2px]" />
+            <span className="absolute bottom-0 left-0 h-2 w-2 border-b-2 border-l-2 border-primary/70 rounded-bl-[2px]" />
+            <span className="absolute bottom-0 right-0 h-2 w-2 border-b-2 border-r-2 border-primary/70 rounded-br-[2px]" />
+          </div>
+        )}
+      </motion.div>
 
-      {/* Crisp center dot */}
+      {/* Crisp Custom Pointer Arrow (instant 1:1 tracking) */}
       <motion.div
         style={{
           x: cursorX,
           y: cursorY,
-          translateX: "-50%",
-          translateY: "-50%",
         }}
         animate={{
-          opacity: visible ? 1 : 0,
-          scale: isPressed ? 1.3 : isPointer ? 0.65 : 1,
+          opacity: visible && !isView ? 1 : 0,
+          scale: isPressed ? 0.85 : isPointer ? 1.12 : 1,
         }}
         transition={{ duration: 0.1 }}
-        className="fixed left-0 top-0 h-2 w-2 rounded-full bg-primary shadow-sm"
-      />
+        className="fixed left-0 top-0"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          className="-translate-x-[2px] -translate-y-[2px] drop-shadow-sm"
+        >
+          <path
+            d="M4 3L19 11.5L11.8 13.4L8.5 20L4 3Z"
+            className="fill-primary stroke-background"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </motion.div>
     </div>
   );
 }

@@ -60,11 +60,11 @@ export default function IndexPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
       />
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden py-14 sm:py-20 md:py-24">
+      {/* Hero Section (Full-bleed background, mobile-friendly centered content) */}
+      <section className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden py-14 sm:py-20 md:py-24">
         <HeroBackdrop />
 
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+        <div className="container mx-auto flex max-w-3xl flex-col items-center px-4 text-center sm:px-6">
           <AnimatedText delay={0.05} className="mb-5">
             <div className="relative h-24 w-24 sm:h-28 sm:w-28 overflow-hidden rounded-full border-2 border-border bg-card shadow-md ring-4 ring-background">
               <Image
@@ -104,15 +104,15 @@ export default function IndexPage() {
           </AnimatedText>
 
           <AnimatedText
-            as="div"
+            as="p"
             delay={0.22}
-            className="mt-3 flex flex-col items-center justify-center gap-0.5 text-base sm:flex-row sm:gap-2 sm:text-lg md:text-xl"
+            className="mt-3 text-base font-semibold text-primary sm:text-lg md:text-xl"
           >
+            Software QA &amp; Automation Engineer | Backend Developer
+          </AnimatedText>
+
+          <AnimatedText delay={0.25} className="mt-1.5">
             <RotatingRole />
-            <span className="hidden text-muted-foreground/60 sm:inline">•</span>
-            <span className="text-sm font-medium text-muted-foreground sm:text-base">
-              QA &amp; Backend Engineering
-            </span>
           </AnimatedText>
 
           <AnimatedText

@@ -1,5 +1,6 @@
 import { AnimatedSection } from "@/components/common/animated-section";
 import Rating from "@/components/skills/rating";
+import { SkillCardItem } from "@/components/skills/skill-card-item";
 import { skillsInterface } from "@/config/skills";
 
 interface SkillsCardProps {
@@ -16,9 +17,9 @@ export default function SkillsCard({ skills }: SkillsCardProps) {
           variant="scaleIn"
           className="h-full"
         >
-          <div className="group flex h-full flex-col justify-between rounded-xl border border-border/80 bg-card p-4 text-card-foreground shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-primary/[0.02] hover:shadow-md">
+          <SkillCardItem>
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-primary/10 text-primary transition-transform duration-200 group-hover:scale-110 group-hover:rotate-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-primary/10 text-primary transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-primary group-hover:text-primary-foreground">
                 <skill.icon size={20} />
               </div>
               <div className="min-w-0 flex-1">
@@ -41,7 +42,7 @@ export default function SkillsCard({ skills }: SkillsCardProps) {
                 {skill.description}
               </p>
             )}
-          </div>
+          </SkillCardItem>
         </AnimatedSection>
       ))}
     </div>

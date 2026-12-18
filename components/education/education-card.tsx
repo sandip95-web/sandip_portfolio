@@ -45,8 +45,10 @@ export const EducationSection: React.FC = () => {
             {educationList.map((item) => (
               <motion.div
                 variants={fadeUp}
+                whileHover={{ y: -3 }}
+                transition={{ type: "spring", stiffness: 360, damping: 24 }}
                 key={item.degree}
-                className="rounded-xl border border-border/80 bg-card p-4 shadow-sm transition-all duration-200 hover:border-primary/40 hover:shadow-md"
+                className="group relative overflow-hidden rounded-xl border border-border/80 bg-card p-4 shadow-sm transition-colors duration-200 hover:border-primary/50 hover:shadow-md"
               >
                 <div className="flex items-start justify-between gap-2">
                   <h4 className="text-sm font-semibold text-foreground sm:text-base">
@@ -87,8 +89,10 @@ export const EducationSection: React.FC = () => {
             {achievementsList.map((item) => (
               <motion.div
                 variants={fadeUp}
+                whileHover={{ y: -3 }}
+                transition={{ type: "spring", stiffness: 360, damping: 24 }}
                 key={item.title}
-                className="rounded-xl border border-border/80 bg-card p-4 shadow-sm transition-all duration-200 hover:border-primary/40 hover:shadow-md"
+                className="group relative overflow-hidden rounded-xl border border-border/80 bg-card p-4 shadow-sm transition-colors duration-200 hover:border-primary/50 hover:shadow-md"
               >
                 <div className="flex items-start justify-between gap-2">
                   <h4 className="text-sm font-semibold text-foreground sm:text-base">
@@ -187,11 +191,20 @@ export const EducationSection: React.FC = () => {
             </h3>
           </div>
 
-          <div className="space-y-2.5">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            className="space-y-2.5"
+          >
             {languagesList.map((lang) => (
-              <div
+              <motion.div
+                variants={fadeUp}
+                whileHover={{ y: -2 }}
+                transition={{ type: "spring", stiffness: 360, damping: 24 }}
                 key={lang.language}
-                className="flex items-center justify-between rounded-xl border border-border/80 bg-card px-4 py-3 shadow-sm transition-colors hover:border-primary/40"
+                className="flex items-center justify-between rounded-xl border border-border/80 bg-card px-4 py-3 shadow-sm transition-colors hover:border-primary/50 hover:shadow-md"
               >
                 <span className="text-sm font-medium text-foreground">
                   {lang.language}
@@ -199,9 +212,9 @@ export const EducationSection: React.FC = () => {
                 <span className="rounded-md border border-border/70 bg-muted/70 px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
                   {lang.proficiency}
                 </span>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
     </div>
