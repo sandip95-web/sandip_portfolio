@@ -48,19 +48,19 @@ export const Projects: ProjectInterface[] = [
     ],
     startDate: new Date("2024-09-01"),
     endDate: new Date("2024-11-30"),
-    companyLogoImg: "/opencart.svg",
+    companyLogoImg: "/opencart-original.png",
     pagesInfoArr: [
       {
         title: "Test Documentation & RTM",
         description:
           "Authored comprehensive manual test documentation including Test Strategy, Test Cases, and Requirements Traceability Matrix (RTM) tracking functional coverage.",
-        imgArr: ["/opencart.svg"],
+        imgArr: ["/opencart-original.png"],
       },
       {
         title: "Playwright Automation Suite",
         description:
           "Modular automation framework built with TypeScript adhering to the Page Object Model (POM) pattern for maintainable end-to-end tests.",
-        imgArr: ["/opencart.svg"],
+        imgArr: ["/opencart-original.png"],
       },
     ],
     descriptionDetails: {
@@ -101,13 +101,13 @@ export const Projects: ProjectInterface[] = [
     ],
     startDate: new Date("2024-12-01"),
     endDate: new Date("2026-09-30"),
-    companyLogoImg: "/gripastech.avif",
+    companyLogoImg: "/gripas-logo.png",
     pagesInfoArr: [
       {
         title: "CRM Pipelines & Reporting",
         description:
           "Custom pipeline stages with automated stage actions, lead pools, and project directories.",
-        imgArr: ["/gripastech.avif"],
+        imgArr: ["/gripas-logo.png"],
       },
     ],
     descriptionDetails: {
@@ -143,13 +143,13 @@ export const Projects: ProjectInterface[] = [
     ],
     startDate: new Date("2024-12-01"),
     endDate: new Date("2026-09-30"),
-    companyLogoImg: "/tiya.webp",
+    companyLogoImg: "/tiya-logo.svg",
     pagesInfoArr: [
       {
         title: "Order & Financial Platform",
         description:
           "End-to-end cafe management platform for order processing, billing, financial tracking, role-based access, and admin dashboards.",
-        imgArr: ["/tiya.webp"],
+        imgArr: ["/tiya-preview.webp"],
       },
     ],
     descriptionDetails: {
@@ -185,13 +185,13 @@ export const Projects: ProjectInterface[] = [
     ],
     startDate: new Date("2024-01-01"),
     endDate: new Date("2024-12-01"),
-    companyLogoImg: "/silver6.png",
+    companyLogoImg: "/silver6-logo.svg",
     pagesInfoArr: [
       {
         title: "E-Commerce System",
         description:
           "Product catalogs, secure accounts, cart processing, and backend sales tracking.",
-        imgArr: ["/silver6.png"],
+        imgArr: ["/silver6-logo.svg"],
       },
     ],
     descriptionDetails: {
@@ -226,13 +226,13 @@ export const Projects: ProjectInterface[] = [
     ],
     startDate: new Date("2024-06-01"),
     endDate: new Date("2024-11-30"),
-    companyLogoImg: "/caregiver.webp",
+    companyLogoImg: "/caregiver-logo.svg",
     pagesInfoArr: [
       {
         title: "Caregiver CRM & Compliance",
         description:
           "Care Home Compliance Management System with automated fee processing and RBAC.",
-        imgArr: ["/caregiver.webp"],
+        imgArr: ["/caregiver-preview.webp"],
       },
     ],
     descriptionDetails: {

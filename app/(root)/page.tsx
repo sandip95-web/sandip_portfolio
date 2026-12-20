@@ -13,9 +13,9 @@ import { HeroProfileCard } from "@/components/common/hero-profile-card";
 import { Icons } from "@/components/common/icons";
 import { TechMarquee } from "@/components/common/tech-marquee";
 import EducationSection from "@/components/education/education-card";
-import ExperienceCard from "@/components/experience/experience-card";
+import { HomeExperienceList } from "@/components/experience/home-experience-list";
 import FeaturedProjectTabs from "@/components/projects/featured-project-tabs";
-import FeaturedSkillTabs from "@/components/skills/featured-skill-tabs";
+import { HomeSkillsShowcase } from "@/components/skills/home-skills-showcase";
 import { Button } from "@/components/ui/button";
 import { experiences } from "@/config/experience";
 import { pagesConfig } from "@/config/pages";
@@ -150,20 +150,34 @@ export default function IndexPage() {
             </AnimatedText>
           </div>
 
-          {/* Right Column: Frosted Profile & QA/Backend Snapshot Card */}
+          {/* Right Column: Animated Circular Portrait */}
           <div className="flex justify-center lg:col-span-5 lg:justify-end">
             <HeroProfileCard />
           </div>
+        </div>
+
+        {/* Scroll to Explore Cue */}
+        <div className="mt-10 flex justify-center">
+          <a
+            href="#projects"
+            aria-label="Scroll to Featured Projects"
+            className="group inline-flex flex-col items-center gap-1.5 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <span>Explore projects</span>
+            <span className="flex h-7 w-4 items-start justify-center rounded-full border border-border/80 bg-card/70 p-1">
+              <span className="h-1.5 w-1 animate-bounce rounded-full bg-primary" />
+            </span>
+          </a>
         </div>
       </section>
 
       {/* Technology Marquee */}
       <TechMarquee />
 
-      {/* Featured Projects Section */}
+      {/* Featured Projects Section (Visual Card Centerpiece) */}
       <AnimatedSection
         direction="up"
-        className="my-8 space-y-6 rounded-2xl border border-border/60 bg-muted/40 px-4 py-10 sm:px-6 md:my-12 md:py-12"
+        className="space-y-8 border-t border-border/50 py-14 md:py-16"
         id="projects"
       >
         <div className="mx-auto flex max-w-2xl flex-col items-center space-y-2 text-center">
@@ -189,10 +203,10 @@ export default function IndexPage() {
         </div>
       </AnimatedSection>
 
-      {/* Skills Section */}
+      {/* Skills Section (Clean Categorized Icon-Pills) */}
       <AnimatedSection
         direction="up"
-        className="my-8 space-y-6 py-8 md:my-12 md:py-10"
+        className="space-y-8 border-t border-border/50 py-14 md:py-16"
         id="skills"
       >
         <div className="mx-auto flex max-w-2xl flex-col items-center space-y-2 text-center">
@@ -203,7 +217,7 @@ export default function IndexPage() {
             Organized across QA &amp; automation, backend engineering, and daily tooling.
           </p>
         </div>
-        <FeaturedSkillTabs />
+        <HomeSkillsShowcase />
         <div className="flex justify-center pt-1">
           <Link href="/skills">
             <Button
@@ -211,17 +225,17 @@ export default function IndexPage() {
               size="sm"
               className="group rounded-xl px-4 text-xs sm:text-sm"
             >
-              Explore All Skills
+              Explore Detailed Skills
               <ArrowRight className="ml-2 h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Button>
           </Link>
         </div>
       </AnimatedSection>
 
-      {/* Experience Section */}
+      {/* Experience Section (Editorial Timeline) */}
       <AnimatedSection
         direction="up"
-        className="my-8 space-y-6 rounded-2xl border border-border/60 bg-muted/40 px-4 py-10 sm:px-6 md:my-12 md:py-12"
+        className="space-y-8 border-t border-border/50 py-14 md:py-16"
         id="experience"
       >
         <div className="mx-auto flex max-w-2xl flex-col items-center space-y-2 text-center">
@@ -232,18 +246,7 @@ export default function IndexPage() {
             {pagesConfig.experience.description}
           </p>
         </div>
-        <div className="mx-auto grid max-w-4xl grid-cols-1 gap-5 md:grid-cols-2">
-          {experiences.map((experience, index) => (
-            <AnimatedSection
-              key={experience.id}
-              delay={0.08 * (index + 1)}
-              direction="up"
-              className="h-full"
-            >
-              <ExperienceCard experience={experience} />
-            </AnimatedSection>
-          ))}
-        </div>
+        <HomeExperienceList experiences={experiences} />
         <div className="flex justify-center pt-1">
           <Link href="/experience">
             <Button
@@ -261,7 +264,7 @@ export default function IndexPage() {
       {/* Education, Certifications & Mentor References Section */}
       <AnimatedSection
         direction="up"
-        className="my-8 space-y-6 py-8 md:my-12 md:py-10"
+        className="space-y-8 border-t border-border/50 py-14 md:py-16"
         id="education"
       >
         <div className="mx-auto flex max-w-2xl flex-col items-center space-y-2 text-center">

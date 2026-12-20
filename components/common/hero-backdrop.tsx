@@ -1,6 +1,13 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "framer-motion";
+import { useEffect } from "react";
 
 interface FishConfig {
   id: string;
@@ -148,6 +155,24 @@ function SwimmingFish({
 
 export function HeroBackdrop() {
   const shouldReduceMotion = Boolean(useReducedMotion());
+  const mouseX = useMotionValue(50);
+  const mouseY = useMotionValue(40);
+  const smoothX = useSpring(mouseX, { stiffness: 120, damping: 24 });
+  const smoothY = useSpring(mouseY, { stiffness: 120, damping: 24 });
+  const waterGlow = useMotionTemplate`radial-gradient(460px circle at ${smoothX}% ${smoothY}%, rgba(14, 165, 233, 0.14), transparent 68%)`;
+
+  useEffect(() => {
+    if (shouldReduceMotion || typeof window === "undefined") return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+    const handleMove = (e: MouseEvent) => {
+      mouseX.set((e.clientX / window.innerWidth) * 100);
+      mouseY.set(Math.min(100, (e.clientY / 640) * 100));
+    };
+
+    window.addEventListener("mousemove", handleMove, { passive: true });
+    return () => window.removeEventListener("mousemove", handleMove);
+  }, [mouseX, mouseY, shouldReduceMotion]);
 
   return (
     <div
@@ -156,6 +181,14 @@ export function HeroBackdrop() {
     >
       {/* Full-bleed ocean/aqua ambient tint with zero hard edges */}
       <div className="absolute inset-0 bg-gradient-to-b from-sky-500/[0.07] via-cyan-500/[0.03] to-transparent" />
+
+      {/* Interactive underwater cursor spotlight */}
+      {!shouldReduceMotion && (
+        <motion.div
+          style={{ background: waterGlow }}
+          className="absolute inset-0"
+        />
+      )}
 
       {/* Swimming fish */}
       {FISH_LIST.map((fish) => (

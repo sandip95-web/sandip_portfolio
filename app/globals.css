@@ -180,6 +180,27 @@
   animation: marquee-scroll 34s linear infinite;
 }
 
+@keyframes card-beam {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+.card-beam {
+  animation: card-beam 6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -190,6 +211,11 @@
     flex-wrap: wrap;
     width: 100%;
     justify-content: center;
+  }
+
+  .card-beam {
+    animation: none;
+    display: none;
   }
 }
 

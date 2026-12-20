@@ -43,7 +43,7 @@ export const experiences: ExperienceInterface[] = [
       "REST APIs",
     ],
     companyUrl: "https://crm.gripastech.com/",
-    logo: "/gripastech.avif",
+    logo: "/gripas-logo.png",
   },
   {
     id: "agi-infotech",
