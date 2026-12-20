@@ -48,8 +48,12 @@ export const EducationSection: React.FC = () => {
                 whileHover={{ y: -3 }}
                 transition={{ type: "spring", stiffness: 360, damping: 24 }}
                 key={item.degree}
-                className="group relative overflow-hidden rounded-xl border border-border/80 bg-card p-4 shadow-sm transition-colors duration-200 hover:border-primary/50 hover:shadow-md"
+                className="group relative overflow-hidden rounded-xl border border-border/80 bg-card p-4 shadow-sm transition-colors duration-200 hover:border-primary/50 hover:shadow-lg"
               >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-3 left-0 w-[3px] origin-center scale-y-0 rounded-r-full bg-primary transition-transform duration-300 group-hover:scale-y-100"
+                />
                 <div className="flex items-start justify-between gap-2">
                   <h4 className="text-sm font-semibold text-foreground sm:text-base">
                     {item.degree}
@@ -92,8 +96,12 @@ export const EducationSection: React.FC = () => {
                 whileHover={{ y: -3 }}
                 transition={{ type: "spring", stiffness: 360, damping: 24 }}
                 key={item.title}
-                className="group relative overflow-hidden rounded-xl border border-border/80 bg-card p-4 shadow-sm transition-colors duration-200 hover:border-primary/50 hover:shadow-md"
+                className="group relative overflow-hidden rounded-xl border border-border/80 bg-card p-4 shadow-sm transition-colors duration-200 hover:border-primary/50 hover:shadow-lg"
               >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-3 left-0 w-[3px] origin-center scale-y-0 rounded-r-full bg-primary transition-transform duration-300 group-hover:scale-y-100"
+                />
                 <div className="flex items-start justify-between gap-2">
                   <h4 className="text-sm font-semibold text-foreground sm:text-base">
                     {item.title}
@@ -133,8 +141,12 @@ export const EducationSection: React.FC = () => {
             {referencesList.map((ref) => (
               <div
                 key={ref.email}
-                className="rounded-xl border border-border/80 bg-card p-4 shadow-sm transition-all duration-200 hover:border-primary/40 hover:shadow-md sm:p-5"
+                className="group relative overflow-hidden rounded-xl border border-border/80 bg-card p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-lg sm:p-5"
               >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-emerald-500/0 via-emerald-500/80 to-emerald-500/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                />
                 <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">

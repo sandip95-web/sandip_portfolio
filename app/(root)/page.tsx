@@ -1,16 +1,16 @@
 import { ArrowRight, MapPin } from "lucide-react";
 import { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
 
 import { AnimatedSection } from "@/components/common/animated-section";
 import { AnimatedText } from "@/components/common/animated-text";
 import { ClientPageWrapper } from "@/components/common/client-page-wrapper";
+import { CopyEmailButton } from "@/components/common/copy-email-button";
 import { HeroActions } from "@/components/common/hero-actions";
 import { HeroBackdrop } from "@/components/common/hero-backdrop";
+import { HeroProfileCard } from "@/components/common/hero-profile-card";
 import { Icons } from "@/components/common/icons";
-import { RotatingRole } from "@/components/common/rotating-role";
 import { TechMarquee } from "@/components/common/tech-marquee";
 import EducationSection from "@/components/education/education-card";
 import ExperienceCard from "@/components/experience/experience-card";
@@ -60,113 +60,100 @@ export default function IndexPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
       />
 
-      {/* Hero Section (Full-bleed background, mobile-friendly centered content) */}
-      <section className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden py-14 sm:py-20 md:py-24">
+      {/* Hero Section (Full-bleed swimming fish backdrop + 2-column split layout) */}
+      <section className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden py-12 sm:py-16 md:py-24">
         <HeroBackdrop />
 
-        <div className="container mx-auto flex max-w-3xl flex-col items-center px-4 text-center sm:px-6">
-          <AnimatedText delay={0.05} className="mb-5">
-            <div className="relative h-24 w-24 sm:h-28 sm:w-28 overflow-hidden rounded-full border-2 border-border bg-card shadow-md ring-4 ring-background">
-              <Image
-                src="/profile.png"
-                fill
-                className="object-cover"
-                alt="Sandeep Maharjan - Software QA & Automation Engineer"
-                sizes="112px"
-                priority
-              />
-            </div>
-          </AnimatedText>
-
-          <AnimatedText delay={0.1} className="mb-4">
-            <div className="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full border border-border/80 bg-card/90 px-3.5 py-1.5 text-xs font-medium text-muted-foreground shadow-sm">
-              <span className="inline-flex items-center gap-1.5 text-foreground">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-70" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+        <div className="container mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
+          {/* Left Column: Intro, Bio & CTAs */}
+          <div className="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
+            <AnimatedText delay={0.05} className="mb-4">
+              <div className="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full border border-border/80 bg-card/90 px-3.5 py-1.5 text-xs font-medium text-muted-foreground shadow-sm backdrop-blur-sm lg:justify-start">
+                <span className="inline-flex items-center gap-1.5 text-foreground">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-70" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                  </span>
+                  Open to QA Intern, Trainee &amp; Junior QA roles
                 </span>
-                Open to QA Intern, Trainee &amp; Junior QA roles
+                <span className="hidden sm:inline text-border">•</span>
+                <span className="inline-flex items-center gap-1">
+                  <MapPin className="h-3.5 w-3.5 text-primary" />
+                  Lalitpur, Nepal
+                </span>
+              </div>
+            </AnimatedText>
+
+            <AnimatedText
+              as="h1"
+              delay={0.12}
+              className="font-heading text-4xl tracking-tight text-foreground sm:text-5xl md:text-6xl"
+            >
+              Sandeep{" "}
+              <span className="bg-gradient-to-r from-primary via-sky-600 to-emerald-600 bg-clip-text text-transparent dark:via-sky-400 dark:to-emerald-400">
+                Maharjan
               </span>
-              <span className="hidden sm:inline text-border">•</span>
-              <span className="inline-flex items-center gap-1">
-                <MapPin className="h-3.5 w-3.5 text-primary" />
-                Lalitpur, Nepal
-              </span>
-            </div>
-          </AnimatedText>
+            </AnimatedText>
 
-          <AnimatedText
-            as="h1"
-            delay={0.16}
-            className="font-heading text-4xl tracking-tight text-foreground sm:text-5xl md:text-6xl"
-          >
-            Sandeep Maharjan
-          </AnimatedText>
-
-          <AnimatedText
-            as="p"
-            delay={0.22}
-            className="mt-3 text-base font-semibold text-primary sm:text-lg md:text-xl"
-          >
-            Software QA &amp; Automation Engineer | Backend Developer
-          </AnimatedText>
-
-          <AnimatedText delay={0.25} className="mt-1.5">
-            <RotatingRole />
-          </AnimatedText>
-
-          <AnimatedText
-            as="p"
-            delay={0.28}
-            className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base sm:leading-7"
-          >
-            I break bugs before users find them and build backends that scale.
-            With hands-on experience in Node.js and TypeScript, alongside
-            practical QA work in Playwright, API testing, and JMeter, I bring
-            development and quality engineering together.
-          </AnimatedText>
-
-          {/* Primary & Secondary CTAs */}
-          <AnimatedText delay={0.34} className="mt-7">
-            <HeroActions />
-          </AnimatedText>
-
-          {/* Clean Social & Direct Contact Links */}
-          <AnimatedText
-            delay={0.4}
-            className="mt-6 flex items-center justify-center gap-5 text-xs font-medium text-muted-foreground"
-          >
-            <a
-              href={siteConfig.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
-              aria-label="GitHub profile"
+            <AnimatedText
+              as="p"
+              delay={0.18}
+              className="mt-3 text-base font-semibold text-primary sm:text-lg md:text-xl"
             >
-              <Icons.gitHub className="h-4 w-4" />
-              <span>GitHub</span>
-            </a>
-            <span className="text-border">/</span>
-            <a
-              href={siteConfig.links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
-              aria-label="LinkedIn profile"
+              Software QA &amp; Automation Engineer | Backend Developer
+            </AnimatedText>
+
+            <AnimatedText
+              as="p"
+              delay={0.24}
+              className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base sm:leading-7"
             >
-              <Icons.linkedin className="h-4 w-4" />
-              <span>LinkedIn</span>
-            </a>
-            <span className="text-border">/</span>
-            <a
-              href="mailto:sandipmaharjan95@gmail.com"
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
-              aria-label="Send email to sandipmaharjan95@gmail.com"
+              I break bugs before users find them and build backends that scale.
+              With hands-on experience in Node.js and TypeScript, alongside
+              practical QA work in Playwright, API testing, and JMeter, I bring
+              development and quality engineering together.
+            </AnimatedText>
+
+            {/* Primary & Secondary CTAs */}
+            <AnimatedText delay={0.3} className="mt-7">
+              <HeroActions />
+            </AnimatedText>
+
+            {/* Clean Social & Direct Contact Links */}
+            <AnimatedText
+              delay={0.36}
+              className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium text-muted-foreground lg:justify-start"
             >
-              <Icons.mail className="h-4 w-4" />
-              <span>sandipmaharjan95@gmail.com</span>
-            </a>
-          </AnimatedText>
+              <a
+                href={siteConfig.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+                aria-label="GitHub profile"
+              >
+                <Icons.gitHub className="h-4 w-4" />
+                <span>GitHub</span>
+              </a>
+              <span className="text-border">/</span>
+              <a
+                href={siteConfig.links.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+                aria-label="LinkedIn profile"
+              >
+                <Icons.linkedin className="h-4 w-4" />
+                <span>LinkedIn</span>
+              </a>
+              <span className="text-border">/</span>
+              <CopyEmailButton />
+            </AnimatedText>
+          </div>
+
+          {/* Right Column: Frosted Profile & QA/Backend Snapshot Card */}
+          <div className="flex justify-center lg:col-span-5 lg:justify-end">
+            <HeroProfileCard />
+          </div>
         </div>
       </section>
 

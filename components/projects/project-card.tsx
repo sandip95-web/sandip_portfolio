@@ -33,8 +33,23 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           )}
         />
 
+        {/* Subtle diagonal sheen sweep on hover */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-20 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full dark:via-white/[0.06]"
+        />
+
         {/* Compact Preview Header */}
         <div className="relative flex h-36 w-full shrink-0 items-center justify-center overflow-hidden border-b border-border/60 bg-gradient-to-br from-muted/50 via-muted/25 to-background p-4">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-40"
+            style={{
+              backgroundImage:
+                "radial-gradient(hsl(var(--foreground) / 0.12) 1px, transparent 1px)",
+              backgroundSize: "14px 14px",
+            }}
+          />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,hsl(var(--primary)/0.08),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"

@@ -45,6 +45,11 @@ export const ExperienceCard: React.FC<ExperienceCardProps> = ({
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-primary/0 via-primary/75 to-primary/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
       />
+      {/* Left accent rail on hover */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-3 left-0 w-[3px] origin-center scale-y-0 rounded-r-full bg-primary transition-transform duration-300 group-hover:scale-y-100"
+      />
 
       <div className="flex items-start gap-3.5">
         {experience.logo && (

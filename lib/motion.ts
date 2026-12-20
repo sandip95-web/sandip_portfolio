@@ -3,11 +3,12 @@ import { Variants } from "framer-motion";
 export const MOTION_EASE = [0.22, 1, 0.36, 1] as const;
 
 export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 26, scale: 0.98 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.45, ease: MOTION_EASE },
+    scale: 1,
+    transition: { duration: 0.5, ease: MOTION_EASE },
   },
 };
 
@@ -20,29 +21,30 @@ export const fadeIn: Variants = {
 };
 
 export const slideLeft: Variants = {
-  hidden: { opacity: 0, x: 24 },
+  hidden: { opacity: 0, x: 26 },
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.45, ease: MOTION_EASE },
+    transition: { duration: 0.48, ease: MOTION_EASE },
   },
 };
 
 export const slideRight: Variants = {
-  hidden: { opacity: 0, x: -24 },
+  hidden: { opacity: 0, x: -26 },
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.45, ease: MOTION_EASE },
+    transition: { duration: 0.48, ease: MOTION_EASE },
   },
 };
 
 export const scaleIn: Variants = {
-  hidden: { opacity: 0, scale: 0.94 },
+  hidden: { opacity: 0, y: 16, scale: 0.94 },
   visible: {
     opacity: 1,
+    y: 0,
     scale: 1,
-    transition: { duration: 0.4, ease: MOTION_EASE },
+    transition: { type: "spring", stiffness: 280, damping: 24 },
   },
 };
 
