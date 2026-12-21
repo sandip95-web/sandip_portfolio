@@ -55,7 +55,7 @@ export const achievementsList: AchievementInterface[] = [
     issuer: "TechAxis, Kumaripati, Lalitpur",
     year: "2024",
     description:
-      "Comprehensive training covering manual testing, test planning, test case design, requirements traceability matrix (RTM), defect reporting in Jira, REST API testing, performance testing with Apache JMeter, and test automation with Playwright and TypeScript.",
+      "Comprehensive training covering manual testing, test planning, test case design, requirements traceability matrix (RTM), Zephyr test management, defect reporting in Jira, REST API & database testing, performance testing with Apache JMeter, and test automation with Playwright and TypeScript.",
   },
   {
     title: "Mobile App Development Competition",

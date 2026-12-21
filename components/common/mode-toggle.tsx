@@ -34,7 +34,7 @@ export function ModeToggle() {
   const ActiveIcon = ActiveOption.icon;
 
   return (
-    <DropdownMenu>
+    <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <Button
           variant="outline"

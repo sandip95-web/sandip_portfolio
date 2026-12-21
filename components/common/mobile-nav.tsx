@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as React from "react";
@@ -7,6 +8,7 @@ import * as React from "react";
 import { siteConfig } from "@/config/site";
 import { useLockBody } from "@/hooks/use-lock-body";
 import { fontNorican } from "@/lib/fonts";
+import { MOTION_EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 interface MobileNavProps {
@@ -20,17 +22,29 @@ export function MobileNav({ items, onClose, children }: MobileNavProps) {
   const pathname = usePathname();
 
   return (
-    <div className="fixed inset-0 top-16 z-50 bg-background/60 backdrop-blur-sm md:hidden">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.18 }}
+      className="fixed inset-0 top-16 z-50 bg-background/60 backdrop-blur-sm md:hidden"
+    >
       <div
         className="fixed inset-0 top-16"
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="relative z-10 mx-4 mt-3 grid gap-4 rounded-xl border border-border bg-popover p-4 text-popover-foreground shadow-lg animate-in slide-in-from-top-4 duration-200">
+      <motion.div
+        initial={{ opacity: 0, y: -12, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: -10, scale: 0.97 }}
+        transition={{ duration: 0.22, ease: MOTION_EASE }}
+        className="relative z-10 mx-4 mt-3 grid gap-3 rounded-2xl border border-border bg-popover/95 p-4 text-popover-foreground shadow-xl backdrop-blur-md"
+      >
         <Link
           href="/"
           onClick={onClose}
-          className="flex items-center space-x-2 px-2 pb-1 border-b border-border/60"
+          className="flex items-center space-x-2 border-b border-border/60 px-2 pb-2"
         >
           <span className={cn(fontNorican.className, "text-xl text-foreground")}>
             {siteConfig.authorName}
@@ -46,9 +60,9 @@ export function MobileNav({ items, onClose, children }: MobileNavProps) {
                 href={item.disabled ? "#" : item.href}
                 onClick={onClose}
                 className={cn(
-                  "flex w-full items-center rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                  "flex w-full items-center rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
                   active
-                    ? "bg-muted text-foreground font-semibold"
+                    ? "bg-primary/10 text-primary font-semibold"
                     : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
                   item.disabled && "cursor-not-allowed opacity-60"
                 )}
@@ -57,11 +71,19 @@ export function MobileNav({ items, onClose, children }: MobileNavProps) {
               </Link>
             );
           })}
+          <Link
+            href="/resume"
+            target="_blank"
+            onClick={onClose}
+            className="mt-2 flex w-full items-center justify-center rounded-xl bg-primary px-3 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm"
+          >
+            View Resume
+          </Link>
         </nav>
         {children ? (
           <div className="border-t border-border/60 pt-3">{children}</div>
         ) : null}
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

@@ -279,6 +279,48 @@ export default function IndexPage() {
           <EducationSection />
         </div>
       </AnimatedSection>
+
+      {/* Bottom Recruiter Call-to-Action Strip */}
+      <AnimatedSection
+        direction="up"
+        className="border-t border-border/50 py-12 md:py-14"
+      >
+        <div className="relative mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-card via-card to-primary/[0.04] p-6 text-center shadow-sm sm:p-8 md:flex-row md:text-left">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-sky-500/0 via-primary/70 to-emerald-500/0"
+          />
+          <div className="space-y-1.5">
+            <h2 className="font-heading text-xl font-semibold text-foreground sm:text-2xl">
+              Looking for a Junior QA or Backend Developer?
+            </h2>
+            <p className="max-w-xl text-xs leading-relaxed text-muted-foreground sm:text-sm">
+              Available for QA Intern, QA Trainee, and Junior QA roles — bringing Playwright automation, Zephyr/Jira, JMeter, and 2+ years of Node.js engineering.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+            <Link
+              href="/resume"
+              target="_blank"
+              className="group relative inline-flex h-10 items-center justify-center overflow-hidden rounded-xl bg-primary px-5 text-xs font-semibold text-primary-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:text-sm"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+              />
+              <Icons.post className="mr-2 h-4 w-4" />
+              View Resume
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex h-10 items-center justify-center rounded-xl border border-border bg-background px-5 text-xs font-semibold text-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:text-sm"
+            >
+              <Icons.mail className="mr-2 h-4 w-4" />
+              Contact Me
+            </Link>
+          </div>
+        </div>
+      </AnimatedSection>
     </ClientPageWrapper>
   );
 }

@@ -27,10 +27,10 @@ interface ChatMessage {
 }
 
 const SUGGESTED_QUESTIONS = [
-  "What is your backend tech stack?",
-  "Tell me about Gripas Tech CRM",
-  "What is your Software QA experience?",
-  "How can I contact or hire Sandeep?",
+  "What is Sandeep's QA & Playwright experience?",
+  "Tell me about his backend & Node.js work",
+  "Who is his QA mentor reference?",
+  "Share his resume & contact details",
 ];
 
 function formatTime(date: Date) {
@@ -132,7 +132,7 @@ export function AIChatWidget() {
       role: "assistant",
       content: `Hi! I'm **Sandeep Maharjan's AI Assistant**.
 
-I can answer questions about his **Software QA & Playwright automation work**, **Backend Development experience**, **projects (OpenCart QA, Gripas CRM, Tiya App, Silver6)**, or how to reach him.
+Ask me anything about his **QA & Playwright automation**, **Zephyr/Jira/JMeter testing**, **Node.js & TypeScript backend experience**, **projects**, or **mentor reference**.
 
 What would you like to know?`,
       timestamp: formatTime(new Date()),
@@ -223,31 +223,35 @@ What would you like to know?`,
 
   return (
     <>
-      {/* Floating Trigger Button */}
+      {/* Floating Trigger Pill */}
       <div className="fixed bottom-5 right-5 z-50">
         <AnimatePresence>
           {!isOpen && (
             <motion.div
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              initial={{ scale: 0.85, opacity: 0, y: 12 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.85, opacity: 0, y: 12 }}
+              transition={{ type: "spring", stiffness: 320, damping: 22 }}
             >
-              <button
+              <motion.button
+                whileHover={{ y: -3, scale: 1.03 }}
+                whileTap={{ scale: 0.96 }}
                 onClick={() => setIsOpen(true)}
                 aria-label="Open AI Assistant"
-                className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xl transition-all duration-300 hover:scale-105 hover:shadow-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                className="group relative flex h-12 items-center gap-2.5 rounded-full border border-primary/25 bg-primary px-4 text-primary-foreground shadow-xl transition-shadow hover:shadow-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:h-13 sm:px-5"
               >
-                {/* Glow ring */}
-                <span className="absolute -inset-1 animate-pulse rounded-full bg-primary/40 opacity-75 blur-sm transition-all group-hover:opacity-100" />
-                
-                <div className="relative flex items-center justify-center">
-                  <Bot className="h-6 w-6 transition-transform duration-300 group-hover:rotate-12" />
-                  <span className="absolute -right-1 -top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-500 ring-2 ring-background">
-                    <span className="h-1.5 w-1.5 rounded-full bg-white animate-ping" />
+                <span className="pointer-events-none absolute -inset-0.5 rounded-full bg-gradient-to-r from-sky-500/35 via-primary/35 to-emerald-500/35 opacity-60 blur-md transition-opacity group-hover:opacity-100" />
+                <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-primary-foreground/15">
+                  <Bot className="h-4 w-4 transition-transform duration-300 group-hover:rotate-12" />
+                  <span className="absolute -right-0.5 -top-0.5 flex h-2.5 w-2.5">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-80" />
+                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 ring-1 ring-primary" />
                   </span>
-                </div>
-              </button>
+                </span>
+                <span className="relative text-xs font-semibold tracking-wide sm:text-sm">
+                  Ask AI
+                </span>
+              </motion.button>
             </motion.div>
           )}
         </AnimatePresence>
@@ -257,16 +261,22 @@ What would you like to know?`,
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 30, scale: 0.95 }}
+            initial={{ opacity: 0, y: 24, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 30, scale: 0.95 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed bottom-4 right-4 z-50 flex h-[580px] max-h-[88vh] w-[92vw] max-w-[390px] flex-col overflow-hidden rounded-2xl border border-border/80 bg-background/95 shadow-2xl backdrop-blur-md sm:bottom-6 sm:right-6 sm:w-[410px]"
+            exit={{ opacity: 0, y: 24, scale: 0.95 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            className="fixed bottom-4 right-4 z-50 flex h-[560px] max-h-[86vh] w-[92vw] max-w-[400px] flex-col overflow-hidden rounded-2xl border border-border/80 bg-card/95 shadow-2xl backdrop-blur-xl sm:bottom-6 sm:right-6 sm:w-[410px]"
           >
+            {/* Top gradient hairline */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[2px] bg-gradient-to-r from-sky-500 via-primary to-emerald-500"
+            />
+
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-border/60 bg-muted/40 px-4 py-3">
+            <div className="flex items-center justify-between border-b border-border/60 bg-gradient-to-r from-muted/60 via-muted/40 to-emerald-500/[0.06] px-4 py-3">
               <div className="flex items-center gap-3">
-                <div className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-primary/40 bg-muted">
+                <div className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-emerald-500/40 bg-muted shadow-sm">
                   <Image
                     src="/profile.png"
                     alt={siteConfig.name}
@@ -274,27 +284,34 @@ What would you like to know?`,
                     className="object-cover"
                     sizes="40px"
                   />
-                  <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-1 ring-background" />
+                  <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-card" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h3 className="text-sm font-semibold text-foreground">
+                    <h3 className="text-sm font-bold text-foreground">
                       Sandeep&apos;s AI Assistant
                     </h3>
                     <Sparkles className="h-3.5 w-3.5 text-primary" />
                   </div>
                   <p className="text-[11px] text-muted-foreground">
-                    Online • Verified Portfolio Info
+                    Synced with latest QA &amp; Backend resume
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-1">
+                <Link
+                  href="/resume"
+                  target="_blank"
+                  className="mr-1 hidden rounded-lg border border-border/80 bg-background/80 px-2.5 py-1 text-[11px] font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary sm:inline-flex"
+                >
+                  Resume
+                </Link>
                 <Button
                   variant="ghost"
                   size="icon"
                   onClick={handleReset}
-                  className="h-8 w-8 text-muted-foreground hover:text-foreground"
+                  className="h-8 w-8 rounded-lg text-muted-foreground hover:text-foreground"
                   title="Reset conversation"
                 >
                   <RotateCcw className="h-4 w-4" />
@@ -303,7 +320,7 @@ What would you like to know?`,
                   variant="ghost"
                   size="icon"
                   onClick={() => setIsOpen(false)}
-                  className="h-8 w-8 text-muted-foreground hover:text-foreground"
+                  className="h-8 w-8 rounded-lg text-muted-foreground hover:text-foreground"
                   title="Close chat"
                 >
                   <X className="h-4 w-4" />

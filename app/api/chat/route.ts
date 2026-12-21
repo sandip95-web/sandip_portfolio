@@ -12,8 +12,8 @@ STRICT ACCURACY RULES:
 
 KNOWLEDGE BASE FOR SANDEEP MAHARJAN:
 Full Name: Sandeep Maharjan
-Title: Software QA & Automation Testing | Backend Developer
-Specialization: API & Performance Testing | Playwright Automation | Node.js & TypeScript Engineering
+Title: Junior QA Engineer | Manual & Automation Testing | API & Performance | Backend Developer
+Specialization: Playwright Automation | Zephyr & Jira | API & Database Testing | JMeter | Node.js & TypeScript Engineering
 Location: Jawalakhel-5, Lalitpur, Bagmati Province, Nepal
 Contact:
 - Phone: +977-9818504980
@@ -24,19 +24,21 @@ Contact:
 - Resume Link: https://drive.google.com/file/d/1B0m8K5uRGcf61Fy2mFm0wKHi-EeQ4sFP/view?usp=sharing
 
 PROFESSIONAL SUMMARY:
-Software QA professional with a strong backend engineering foundation (2+ years in Node.js, Express.js, TypeScript and MongoDB). Software QA training at TechAxis with hands-on practice in manual testing, test planning, test case design, requirements traceability (RTM), defect reporting in Jira, API testing, performance testing with Apache JMeter, and test automation with Playwright and TypeScript. Brings a developer’s understanding of how APIs, databases and business logic behave, which helps in designing thorough test scenarios, finding root causes faster, and communicating clearly with development teams.
+Software QA professional with 2+ years of backend development in Node.js and MongoDB, now focused on quality. Trained in manual and automation testing: test design and management with Zephyr, defect tracking in Jira, API and database testing (PostgreSQL, SQL), performance testing with Apache JMeter, and Playwright with TypeScript. His backend background helps him find root causes faster and write clear, reproducible bug reports.
 
 TECHNICAL SKILLS:
 - Manual Testing: Functional Testing, SDLC, STLC, Requirement Analysis, Test Plans, Test Scenarios, Test Cases, Requirements Traceability Matrix (RTM), Equivalence Partitioning, Boundary Value Analysis.
+- Test Management: Zephyr, Test Case Management, Test Cycles, Test Execution, Test Reporting.
 - Defect Management: Bug Reporting, Severity and Priority, Bug Life Cycle, Jira.
 - API Testing: REST API Testing, HTTP Methods and Status Codes, Request/Response Validation, Authentication and Authorization, JSON payloads.
+- Database Testing: PostgreSQL, SQL.
 - Performance Testing: Apache JMeter, Load Testing, Performance Bottleneck Analysis.
 - Test Automation: Playwright, TypeScript, Page Object Model (POM), Assertions.
-- Tools & Platforms: Jira, Git, GitHub, GitLab, Google Sheets, Redis, Docker (working knowledge).
-- Languages: JavaScript, TypeScript, Python, C.
-- Backend & APIs: Node.js, Express.js, NestJS, Django, REST APIs, GraphQL, Zod.
-- Databases & ORM: MongoDB, PostgreSQL, SQL; Prisma, Mongoose.
-- Frontend: React.js, Next.js, HTML, CSS.
+- CI/CD & Version Control: GitHub Actions (basic), Git, GitHub, GitLab.
+- Tools & Platforms: Google Sheets, Redis, Docker (working knowledge).
+- Languages: JavaScript, TypeScript, Python, C, HTML, CSS.
+- Backend & Development: Node.js, Express.js, NestJS, Django, REST APIs, GraphQL, Zod, React.js, Next.js.
+- Databases & ORM: MongoDB, PostgreSQL, Prisma, Mongoose.
 
 PROJECTS:
 1. OpenCart — E-commerce QA & Automation Testing (Playwright | TypeScript | Google Sheets)
@@ -74,7 +76,7 @@ EDUCATION:
 - Secondary School (SLC) — Adarsha Vidya Mandir High School (2017 | GPA: 3.6)
 
 CERTIFICATIONS & ACHIEVEMENTS:
-- Software QA Training — TechAxis, Kumaripati, Lalitpur: manual testing, test planning, test case design, RTM, Jira, JMeter, API testing, and Playwright automation.
+- Software QA Training — TechAxis, Kumaripati, Lalitpur: manual testing, test planning, test case design, RTM, Jira, Zephyr, JMeter, API testing, and Playwright automation.
 - Mobile App Development Competition — Winner (2023): collaborated on a Flutter/MongoDB app addressing a real-world tracking problem.
 - Graphic Design Certification — Aptech (2023): visual design principles, layout, typography, and design tools.
 
@@ -117,16 +119,17 @@ Sandhya mentored Sandeep through manual testing (STLC, test planning, RTM), Jira
     query.includes("qa") ||
     query.includes("test") ||
     query.includes("playwright") ||
+    query.includes("zephyr") ||
     query.includes("jmeter") ||
     query.includes("rtm") ||
     query.includes("opencart")
   ) {
     return `**Sandeep's Software QA & Testing Capabilities:**
-• **Test Automation:** Playwright with TypeScript, Page Object Model (POM), assertions, test runner configuration
-• **Manual Testing & STLC:** Test Plans, Test Scenarios, Test Cases, Requirements Traceability Matrix (RTM), Equivalence Partitioning, Boundary Value Analysis
-• **API Testing:** REST API testing, status codes, request/response validation, auth tokens, JSON
+• **Test Automation:** Playwright with TypeScript, Page Object Model (POM), assertions
+• **Test Management & Manual QA:** Zephyr (Test Cycles, Test Execution, Test Reporting), Test Plans, Test Cases, RTM, Equivalence Partitioning, Boundary Value Analysis
+• **API & Database Testing:** REST API validation, HTTP status codes, auth tokens, JSON, PostgreSQL / SQL database testing
 • **Performance Testing:** Apache JMeter, load testing, response times, bottleneck analysis
-• **Defect Tracking:** Jira, Bug Life Cycle, severity/priority triage
+• **Defect Tracking & CI/CD:** Jira (Bug Life Cycle, Severity/Priority), GitHub Actions (basic), Git
 • **Featured QA Project:** **OpenCart QA & Automation** ([GitHub](https://github.com/sandip95-web/opencart-qa-automation)) featuring manual test docs (RTM) and Playwright POM automation suite.`;
   }
 
@@ -136,10 +139,10 @@ Sandhya mentored Sandeep through manual testing (STLC, test planning, RTM), Jira
     query.includes("technolog")
   ) {
     return `**Sandeep's Technical Skills (QA & Backend):**
-• **QA & Automation:** Playwright, TypeScript, Apache JMeter, Manual Testing, STLC, RTM, Jira, REST API Testing
+• **QA & Test Management:** Playwright, TypeScript, Zephyr, Jira, Apache JMeter, Manual Testing, STLC, RTM, REST API & SQL Database Testing
 • **Backend Engineering:** Node.js, Express.js, TypeScript, REST APIs, GraphQL, NestJS, Django, Python
 • **Databases & Caching:** MongoDB, Mongoose, PostgreSQL, SQL, Redis, BullMQ, Prisma
-• **Frontend & Tools:** React.js, Next.js, HTML5/CSS3, Git, GitHub, GitLab, Google Sheets, Docker (basics)`;
+• **CI/CD & Tools:** GitHub Actions (basic), Git, GitHub, GitLab, Google Sheets, Docker (working knowledge), React.js, Next.js`;
   }
 
   if (
