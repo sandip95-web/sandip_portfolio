@@ -56,16 +56,16 @@ export default function ProjectsPage() {
       content: renderContent("all"),
     },
     {
+      value: "backend",
+      label: "Backend & Full-Stack",
+      count: backendCount,
+      content: renderContent("backend"),
+    },
+    {
       value: "qa",
       label: "QA & Automation",
       count: qaCount,
       content: renderContent("qa"),
-    },
-    {
-      value: "backend",
-      label: "Backend Systems",
-      count: backendCount,
-      content: renderContent("backend"),
     },
   ];
 

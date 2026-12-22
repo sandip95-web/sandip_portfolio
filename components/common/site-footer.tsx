@@ -21,7 +21,7 @@ export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
             {siteConfig.authorName}
           </p>
           <p className="text-xs text-muted-foreground">
-            Software QA &amp; Automation Engineer | Backend Developer
+            Backend Developer | Full-Stack &amp; Software QA
           </p>
           <p className="text-xs text-muted-foreground/80">
             &copy; 2026 {siteConfig.authorName}. All rights reserved.

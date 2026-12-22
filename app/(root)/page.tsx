@@ -25,7 +25,7 @@ import { siteConfig } from "@/config/site";
 export const metadata: Metadata = {
   title: `${pagesConfig.home.metadata.title} | ${siteConfig.authorName}`,
   description:
-    "Sandeep Maharjan — Software QA & Automation Engineer | Backend Developer with hands-on experience in Playwright, API testing, JMeter, Node.js, and TypeScript.",
+    "Sandeep Maharjan — Backend Developer with 2+ years in Node.js, Express, TypeScript, and MongoDB, plus React/Next.js full-stack and Software QA (Playwright, Cypress, JMeter, Zephyr).",
   alternates: {
     canonical: siteConfig.url,
   },
@@ -38,7 +38,7 @@ export default function IndexPage() {
     name: siteConfig.authorName,
     url: siteConfig.url,
     image: `${siteConfig.url}/profile.png`,
-    jobTitle: "Software QA & Automation Engineer | Backend Developer",
+    jobTitle: "Backend Developer | Full-Stack & Software QA",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Lalitpur",
@@ -74,7 +74,7 @@ export default function IndexPage() {
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-70" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
                   </span>
-                  Open to QA Intern, Trainee &amp; Junior QA roles
+                  Open to Backend, Full-Stack &amp; QA roles
                 </span>
                 <span className="hidden sm:inline text-border">•</span>
                 <span className="inline-flex items-center gap-1">
@@ -100,7 +100,7 @@ export default function IndexPage() {
               delay={0.18}
               className="mt-3 text-base font-semibold text-primary sm:text-lg md:text-xl"
             >
-              Software QA &amp; Automation Engineer | Backend Developer
+              Backend Developer • Node.js, TypeScript &amp; QA Automation
             </AnimatedText>
 
             <AnimatedText
@@ -108,10 +108,11 @@ export default function IndexPage() {
               delay={0.24}
               className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base sm:leading-7"
             >
-              I break bugs before users find them and build backends that scale.
-              With hands-on experience in Node.js and TypeScript, alongside
-              practical QA work in Playwright, API testing, and JMeter, I bring
-              development and quality engineering together.
+              Backend Developer with 2+ years of experience building REST APIs
+              with Node.js, Express.js, TypeScript, and MongoDB—powering 200+
+              cafes and enterprise CRMs. Also experienced in React/Next.js,
+              Stripe payments, and Software QA to ship reliable, edge-case-tested
+              releases.
             </AnimatedText>
 
             {/* Primary & Secondary CTAs */}
@@ -185,7 +186,7 @@ export default function IndexPage() {
             Featured Projects
           </h2>
           <p className="text-sm text-muted-foreground sm:text-base">
-            Filter between QA test automation suites and production backend platforms.
+            Production backend systems, full-stack platforms, and QA test automation suites.
           </p>
         </div>
         <FeaturedProjectTabs projects={featuredProjects} />
@@ -214,7 +215,7 @@ export default function IndexPage() {
             Skills &amp; Technical Stack
           </h2>
           <p className="text-sm text-muted-foreground sm:text-base">
-            Organized across QA &amp; automation, backend engineering, and daily tooling.
+            Focused on Backend Engineering, complemented by Frontend tooling and Software QA.
           </p>
         </div>
         <HomeSkillsShowcase />
@@ -292,10 +293,10 @@ export default function IndexPage() {
           />
           <div className="space-y-1.5">
             <h2 className="font-heading text-xl font-semibold text-foreground sm:text-2xl">
-              Looking for a Junior QA or Backend Developer?
+              Looking for a Backend, Full-Stack, or QA Engineer?
             </h2>
             <p className="max-w-xl text-xs leading-relaxed text-muted-foreground sm:text-sm">
-              Available for QA Intern, QA Trainee, and Junior QA roles — bringing Playwright automation, Zephyr/Jira, JMeter, and 2+ years of Node.js engineering.
+              2+ years building production Node.js, TypeScript, and MongoDB APIs (200+ cafes, CRM RBAC, Stripe), React/Next.js frontends, and Playwright/JMeter QA suites.
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">

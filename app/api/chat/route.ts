@@ -12,8 +12,8 @@ STRICT ACCURACY RULES:
 
 KNOWLEDGE BASE FOR SANDEEP MAHARJAN:
 Full Name: Sandeep Maharjan
-Title: Junior QA Engineer | Manual & Automation Testing | API & Performance | Backend Developer
-Specialization: Playwright Automation | Zephyr & Jira | API & Database Testing | JMeter | Node.js & TypeScript Engineering
+Title: Backend Developer | Node.js, TypeScript & REST APIs (Full-Stack & Software QA)
+Specialization: Node.js, Express.js, TypeScript, MongoDB, PostgreSQL, Redis, Stripe Integration, React/Next.js, and Software QA (Playwright, Cypress, Postman, Zephyr, Jira, Apache JMeter)
 Location: Jawalakhel-5, Lalitpur, Bagmati Province, Nepal
 Contact:
 - Phone: +977-9818504980
@@ -24,37 +24,31 @@ Contact:
 - Resume Link: https://drive.google.com/file/d/1B0m8K5uRGcf61Fy2mFm0wKHi-EeQ4sFP/view?usp=sharing
 
 PROFESSIONAL SUMMARY:
-Software QA professional with 2+ years of backend development in Node.js and MongoDB, now focused on quality. Trained in manual and automation testing: test design and management with Zephyr, defect tracking in Jira, API and database testing (PostgreSQL, SQL), performance testing with Apache JMeter, and Playwright with TypeScript. His backend background helps him find root causes faster and write clear, reproducible bug reports.
+Backend Developer with 2+ years of experience (including an internship) building REST APIs with Node.js, Express.js, TypeScript, and MongoDB. Built backend modules for Tiya App (used by 200+ cafes), developed a CRM backend with role-based access control and status-driven SMS/email lead pools, and integrated Stripe payments. Also experienced in React.js/Next.js and completed Software QA training at TechAxis, bringing a strong focus on edge cases, API/load testing, and reliable releases.
 
 TECHNICAL SKILLS:
-- Manual Testing: Functional Testing, SDLC, STLC, Requirement Analysis, Test Plans, Test Scenarios, Test Cases, Requirements Traceability Matrix (RTM), Equivalence Partitioning, Boundary Value Analysis.
-- Test Management: Zephyr, Test Case Management, Test Cycles, Test Execution, Test Reporting.
-- Defect Management: Bug Reporting, Severity and Priority, Bug Life Cycle, Jira.
-- API Testing: REST API Testing, HTTP Methods and Status Codes, Request/Response Validation, Authentication and Authorization, JSON payloads.
-- Database Testing: PostgreSQL, SQL.
-- Performance Testing: Apache JMeter, Load Testing, Performance Bottleneck Analysis.
-- Test Automation: Playwright, TypeScript, Page Object Model (POM), Assertions.
-- CI/CD & Version Control: GitHub Actions (basic), Git, GitHub, GitLab.
-- Tools & Platforms: Google Sheets, Redis, Docker (working knowledge).
-- Languages: JavaScript, TypeScript, Python, C, HTML, CSS.
-- Backend & Development: Node.js, Express.js, NestJS, Django, REST APIs, GraphQL, Zod, React.js, Next.js.
-- Databases & ORM: MongoDB, PostgreSQL, Prisma, Mongoose.
+- Languages: JavaScript, TypeScript, Python, C.
+- Backend & APIs: Node.js, Express.js, NestJS, Django (basic), REST APIs, GraphQL (basic), Authentication, Authorization, RBAC, Zod.
+- Payments: Stripe integration.
+- Databases & ORM: MongoDB, PostgreSQL, SQL, Mongoose, Prisma.
+- Frontend: React.js, Next.js, HTML, CSS.
+- Tools & CI/CD: Redis, Docker (working knowledge), Git, GitHub, GitLab, GitHub Actions, Google Sheets.
+- Testing & QA: Manual Testing, Exploratory Testing, Test Planning, Test Case Design, SDLC, STLC, RTM, Zephyr (Test Cycles & Reporting), Jira, Postman, JMeter, Playwright (TypeScript, POM), Cypress.
 
 PROJECTS:
-1. OpenCart — E-commerce QA & Automation Testing (Playwright | TypeScript | Google Sheets)
-   - GitHub: https://github.com/sandip95-web/opencart-qa-automation
-   - Developing manual test documentation, including a test plan, test cases, and a Requirements Traceability Matrix (RTM) in Google Sheets.
-   - Practicing functional testing of user registration, shopping cart, and other selected e-commerce workflows using Equivalence Partitioning and Boundary Value Analysis.
-   - Building automated functional tests using Playwright and TypeScript with a Page Object Model (POM) structure.
-   - Organizing reusable page objects and test data, and documenting test results.
-2. Gripas Tech CRM (https://crm.gripastech.com/)
-   - Enterprise CRM backend featuring automated lead pools, pipeline stage actions, client/project directories, and dynamic reporting powered by Redis and BullMQ.
-   - Conducted load testing to investigate performance bottlenecks and improve backend responsiveness and scalability.
-3. Tiya App (https://tiyaapp.com/) — Cafe Management System
-   - Contributed to a cafe management platform for order processing, billing, financial tracking, role-based access control (owner, staff, admin), and admin dashboards.
-   - Built with Node.js, Express, MongoDB, TypeScript, and React.
-4. Silver6 (https://silver6nepal.com/) — E-commerce Platform
-   - Developed backend functionality for product listings, secure user accounts, order management, cart APIs, and sales reporting using Node.js, Express, MongoDB, and Next.js.
+1. Tiya App (https://tiyaapp.com/) — Cafe Management System (200+ cafes)
+   - Production platform for order processing, billing, and financial tracking used by cafe owners and staff across 200+ cafes.
+   - Built backend modules for dashboards, reporting, issue management, plan management, user management, and privilege management (RBAC).
+   - Built with Node.js, Express.js, TypeScript, MongoDB, and React.
+2. Gripas Tech — Lead & Project Management CRM (https://crm.gripastech.com/)
+   - CRM uniting social media and website leads, client info, project records, and milestones.
+   - Developed lead management and a lead pool where SMS and email actions depend on each lead's status, plus client project directories, dashboards, Redis caching, BullMQ, load testing, and RBAC (owner, staff, admin).
+3. Silver6 — E-commerce Admin Backend (https://silver6nepal.com/)
+   - Developed admin APIs for products, order handling, leads, and privilege management with email/password authentication.
+   - Built dashboards and sales reports covering total sales, revenue, top products, and coupon usage, using caching to speed up calculations and API responses.
+4. OpenCart — QA & Test Automation (https://github.com/sandip95-web/opencart-qa-automation)
+   - With no SRS available, used exploratory and ad hoc testing to learn the application, then wrote the test plan, test cases, test scenarios, RTM, and bug reports.
+   - Built automated functional tests using Playwright and TypeScript with Page Object Model (POM) and reusable test data.
 5. Caregiver Academia (https://caregiveracademia.com/)
    - Caregiver CRM & Care Home Compliance Management System with RBAC (SUPER_ADMIN, RECEPTIONIST, COUNSELOR), course fee logic, and automated background jobs.
 
@@ -138,11 +132,11 @@ Sandhya mentored Sandeep through manual testing (STLC, test planning, RTM), Jira
     query.includes("stack") ||
     query.includes("technolog")
   ) {
-    return `**Sandeep's Technical Skills (QA & Backend):**
-• **QA & Test Management:** Playwright, TypeScript, Zephyr, Jira, Apache JMeter, Manual Testing, STLC, RTM, REST API & SQL Database Testing
-• **Backend Engineering:** Node.js, Express.js, TypeScript, REST APIs, GraphQL, NestJS, Django, Python
-• **Databases & Caching:** MongoDB, Mongoose, PostgreSQL, SQL, Redis, BullMQ, Prisma
-• **CI/CD & Tools:** GitHub Actions (basic), Git, GitHub, GitLab, Google Sheets, Docker (working knowledge), React.js, Next.js`;
+    return `**Sandeep's Technical Skills (Backend, Full-Stack & QA):**
+• **Backend & APIs:** Node.js, Express.js, TypeScript, NestJS, REST APIs, RBAC, Zod, Stripe Integration
+• **Databases & Caching:** MongoDB, Mongoose, PostgreSQL, SQL, Prisma, Redis, BullMQ
+• **Frontend & CI/CD:** React.js, Next.js, HTML/CSS, GitHub Actions, Docker (working knowledge), Git
+• **QA & Test Automation:** Playwright, Cypress, Postman, Apache JMeter, Zephyr, Jira, Manual Testing, RTM`;
   }
 
   if (
@@ -209,10 +203,10 @@ Sandhya mentored Sandeep through manual testing (STLC, test planning, RTM), Jira
   return `Hello! I'm Sandeep Maharjan's AI Assistant. 
 
 I can answer questions about his:
-• **Software QA & Test Automation** (Playwright, Manual Testing, RTM, Jira, API Testing, Apache JMeter)
-• **Backend Engineering Experience** (Node.js, Express, TypeScript, MongoDB, Redis, Load Testing)
-• **Professional Projects** (OpenCart QA Suite, Gripas CRM, Tiya Cafe App, Silver6)
-• **Education, Mentor Reference & Contact Info** (Sandhya Phuyal from Cedar Gate Technologies)
+• **Backend & Full-Stack Engineering** (2+ yrs in Node.js, Express, TypeScript, MongoDB, Stripe, Redis, React/Next.js)
+• **Production Systems** (Tiya App across 200+ cafes, Gripas CRM, Silver6, Caregiver Academia)
+• **Software QA & Automation** (Playwright, Cypress, Postman, Zephyr, Jira, Apache JMeter, OpenCart QA)
+• **Education, Mentor Reference & Contact Info**
 
 How can I help you today?`;
 }

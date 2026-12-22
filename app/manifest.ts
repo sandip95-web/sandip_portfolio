@@ -2,33 +2,33 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Sandeep Maharjan | Aspiring Software QA Engineer & Backend Developer",
+    name: "Sandeep Maharjan | Backend Developer & Software QA",
     short_name: "Sandeep Maharjan",
     description:
-      "Sandeep Maharjan - Aspiring Software QA Engineer & Backend Developer with 2+ years of experience in Node.js, Express, TypeScript, and MongoDB.",
+      "Sandeep Maharjan — Backend Developer with 2+ years of experience in Node.js, Express, TypeScript, and MongoDB, plus Full-Stack React/Next.js and Software QA.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
-    theme_color: "#000000",
+    theme_color: "#0F172A",
     icons: [
       {
-        src: "/favicon.ico",
-        sizes: "64x64",
-        type: "image/png",
+        src: "/icon.svg",
+        sizes: "any",
+        type: "image/svg+xml",
       },
       {
-        src: "/favicon.ico",
-        sizes: "64x64",
-        type: "image/png",
+        src: "/icon.svg",
+        sizes: "any",
+        type: "image/svg+xml",
         purpose: "maskable",
       },
     ],
     categories: [
       "portfolio",
-      "qa",
-      "software testing",
       "backend developer",
       "nodejs",
+      "qa",
+      "software testing",
       "web development",
     ],
     lang: "en",

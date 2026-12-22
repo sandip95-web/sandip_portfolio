@@ -27,9 +27,9 @@ interface ChatMessage {
 }
 
 const SUGGESTED_QUESTIONS = [
-  "What is Sandeep's QA & Playwright experience?",
-  "Tell me about his backend & Node.js work",
-  "Who is his QA mentor reference?",
+  "Tell me about his Backend & Node.js experience",
+  "What did he build for Tiya App (200+ cafes)?",
+  "What are his Full-Stack & QA Automation skills?",
   "Share his resume & contact details",
 ];
 
@@ -132,7 +132,7 @@ export function AIChatWidget() {
       role: "assistant",
       content: `Hi! I'm **Sandeep Maharjan's AI Assistant**.
 
-Ask me anything about his **QA & Playwright automation**, **Zephyr/Jira/JMeter testing**, **Node.js & TypeScript backend experience**, **projects**, or **mentor reference**.
+Ask me anything about his **2+ years of Backend Engineering** (Node.js, TypeScript, MongoDB, Stripe, 200+ cafes on Tiya App), **React/Next.js full-stack work**, **Software QA & Playwright automation**, or how to reach him.
 
 What would you like to know?`,
       timestamp: formatTime(new Date()),

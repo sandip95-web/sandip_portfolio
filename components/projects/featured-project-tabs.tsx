@@ -48,6 +48,18 @@ export default function FeaturedProjectTabs({
           </button>
           <button
             type="button"
+            onClick={() => setFilter("backend")}
+            className={cn(
+              "rounded-lg px-3.5 py-1.5 text-xs font-medium transition-all sm:text-sm",
+              filter === "backend"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
+            )}
+          >
+            Backend &amp; Full-Stack ({backendCount})
+          </button>
+          <button
+            type="button"
             onClick={() => setFilter("qa")}
             className={cn(
               "rounded-lg px-3.5 py-1.5 text-xs font-medium transition-all sm:text-sm",
@@ -57,18 +69,6 @@ export default function FeaturedProjectTabs({
             )}
           >
             QA &amp; Automation ({qaCount})
-          </button>
-          <button
-            type="button"
-            onClick={() => setFilter("backend")}
-            className={cn(
-              "rounded-lg px-3.5 py-1.5 text-xs font-medium transition-all sm:text-sm",
-              filter === "backend"
-                ? "bg-primary text-primary-foreground shadow-sm"
-                : "text-muted-foreground hover:text-foreground"
-            )}
-          >
-            Backend ({backendCount})
           </button>
         </div>
       </div>

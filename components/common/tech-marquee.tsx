@@ -3,20 +3,23 @@
 import { Icons } from "@/components/common/icons";
 
 const MARQUEE_TECH = [
-  { name: "Playwright", icon: Icons.playwright },
-  { name: "TypeScript", icon: Icons.typescript },
-  { name: "Postman", icon: Icons.postman },
-  { name: "Apache JMeter", icon: Icons.jmeter },
   { name: "Node.js", icon: Icons.nodejs },
+  { name: "TypeScript", icon: Icons.typescript },
   { name: "Express.js", icon: Icons.express },
   { name: "NestJS", icon: Icons.nestjs },
-  { name: "PostgreSQL", icon: Icons.postgresql },
   { name: "MongoDB", icon: Icons.mongodb },
+  { name: "PostgreSQL", icon: Icons.postgresql },
   { name: "Redis", icon: Icons.redis },
-  { name: "Docker", icon: Icons.docker },
-  { name: "Git", icon: Icons.git },
-  { name: "GitHub", icon: Icons.gitHub },
+  { name: "React", icon: Icons.react },
+  { name: "Next.js", icon: Icons.nextjs },
+  { name: "Stripe", icon: Icons.billing },
+  { name: "Playwright", icon: Icons.playwright },
+  { name: "Postman", icon: Icons.postman },
+  { name: "Apache JMeter", icon: Icons.jmeter },
   { name: "Jira", icon: Icons.jira },
+  { name: "Docker", icon: Icons.docker },
+  { name: "GitHub Actions", icon: Icons.gitBranch },
+  { name: "Git", icon: Icons.git },
 ];
 
 export function TechMarquee() {

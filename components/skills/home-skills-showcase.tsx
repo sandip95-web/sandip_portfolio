@@ -8,19 +8,22 @@ import { skills } from "@/config/skills";
 
 const GROUPS = [
   {
-    key: "QA & Automation",
-    title: "QA & Test Automation",
-    subtitle: "Manual testing, test documentation, API validation, Playwright & JMeter",
-  },
-  {
     key: "Backend Development",
     title: "Backend & Databases",
-    subtitle: "Production APIs, caching, queues, and relational/NoSQL data modeling",
+    subtitle:
+      "Node.js, Express, TypeScript, NestJS, MongoDB, PostgreSQL, Redis, RBAC & Stripe",
   },
   {
     key: "Tools & Workflow",
-    title: "Tools & Frontend",
-    subtitle: "Version control, CI/CD, containers, and modern web UI",
+    title: "Frontend, CI/CD & Tools",
+    subtitle:
+      "React.js, Next.js, GitHub Actions, Docker, Git, GitHub & GitLab",
+  },
+  {
+    key: "QA & Automation",
+    title: "QA & Test Automation",
+    subtitle:
+      "Playwright, Cypress, Postman API testing, JMeter load testing, Zephyr, Jira & RTM",
   },
 ] as const;
 

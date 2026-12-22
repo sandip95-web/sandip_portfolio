@@ -22,22 +22,22 @@ function GroupedSkillsView({
 }) {
   const groups = [
     {
-      title: "QA & Automation",
-      subtitle:
-        "Manual testing, test documentation, Playwright automation, API testing, and JMeter load testing.",
-      items: qaSkills,
-    },
-    {
       title: "Backend Development",
       subtitle:
-        "Production APIs, relational & NoSQL databases, caching, and scalable Node.js / TypeScript systems.",
+        "Production REST APIs, authentication/RBAC, Stripe integration, Redis caching, and MongoDB/PostgreSQL systems.",
       items: backendSkills,
     },
     {
-      title: "Tools & Workflow",
+      title: "Frontend, CI/CD & Tools",
       subtitle:
-        "Version control, CI/CD workflows, containerization, and frontend integration.",
+        "React.js & Next.js interfaces, GitHub Actions CI/CD, Docker, and Git workflows.",
       items: toolsSkills,
+    },
+    {
+      title: "QA & Automation",
+      subtitle:
+        "Manual & exploratory testing, Zephyr/Jira, Postman API testing, Playwright, Cypress, and JMeter load testing.",
+      items: qaSkills,
     },
   ];
 
@@ -81,12 +81,6 @@ export default function SkillsPage() {
       ),
     },
     {
-      value: "qa",
-      label: "QA & Automation",
-      count: qaSkills.length,
-      content: <SkillsCard skills={qaSkills} />,
-    },
-    {
       value: "backend",
       label: "Backend Development",
       count: backendSkills.length,
@@ -94,9 +88,15 @@ export default function SkillsPage() {
     },
     {
       value: "tools",
-      label: "Tools & Workflow",
+      label: "Frontend & CI/CD",
       count: toolsSkills.length,
       content: <SkillsCard skills={toolsSkills} />,
+    },
+    {
+      value: "qa",
+      label: "QA & Automation",
+      count: qaSkills.length,
+      content: <SkillsCard skills={qaSkills} />,
     },
   ];
 

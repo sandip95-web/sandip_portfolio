@@ -84,6 +84,9 @@ export type ValidSkills =
   | "Equivalence Partitioning"
   | "Boundary Value Analysis"
   | "Google Sheets"
+  | "Zephyr"
+  | "Stripe"
+  | "GitHub Actions"
   | "Requirement Analysis";
 
 export type ValidCategory =

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="sGrad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="55%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="8" y1="8" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="34" fill="url(#sGrad)" />
+  <rect x="4" y="4" width="120" height="120" rx="34" stroke="url(#ringGrad)" stroke-width="5" />
+  <path
+    d="M84.5 42.5C82 35.5 74.5 31.5 64 31.5C51.5 31.5 43 38 43 47.5C43 56.5 50.5 61 63 63.5L68 64.5C76.5 66.2 80.5 69 80.5 74.5C80.5 80.5 74 85 64.5 85C55 85 48.5 81 46 74.5L35 79.5C39.2 90 50 96 64.5 96C80.5 96 92.5 87.5 92.5 74C92.5 63.5 84.5 57.5 70.5 54.5L65.5 53.5C58 52 54.5 49.5 54.5 45.5C54.5 41 58.8 38.5 64.2 38.5C70 38.5 74.2 41 76.2 45.5L84.5 42.5Z"
+    fill="#F8FAFC"
+  />
+  <circle cx="95" cy="33" r="6" fill="#10B981" />
+</svg>

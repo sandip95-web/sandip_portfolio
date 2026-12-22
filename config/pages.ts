@@ -18,57 +18,57 @@ export const pagesConfig: PagesConfig = {
     metadata: {
       title: "Home",
       description:
-        "Sandeep Maharjan - Software QA Engineer, Automation Tester & Backend Developer.",
+        "Sandeep Maharjan — Backend Developer (Node.js, TypeScript, MongoDB) | Full-Stack & Software QA.",
     },
   },
   skills: {
     title: "Skills",
     description:
-      "Technical competencies across Software QA, Test Automation, Manual Testing, Backend Engineering, Databases, and APIs.",
+      "Backend engineering, databases, payments, React/Next.js frontend, CI/CD, and Software QA & automation.",
     metadata: {
       title: "Skills",
       description:
-        "Sandeep Maharjan's technical skills across Playwright, JMeter, Manual Testing, Node.js, TypeScript, and MongoDB.",
+        "Sandeep Maharjan's skills across Node.js, TypeScript, MongoDB, PostgreSQL, Redis, Stripe, React, Next.js, Playwright, Cypress, and JMeter.",
     },
   },
   projects: {
     title: "Projects",
     description:
-      "Showcasing QA automation suites, manual test documentation, production backend systems, and web platforms.",
+      "Production backend platforms, full-stack web apps, and Software QA automation suites.",
     metadata: {
       title: "Projects",
       description:
-        "Sandeep Maharjan's QA automation test suites, manual testing documentation, and production backend projects.",
+        "Sandeep Maharjan's production backend systems (Tiya App, Gripas CRM, Silver6, Caregiver Academia) and OpenCart QA automation suite.",
     },
   },
   experience: {
     title: "Experience",
     description:
-      "Professional engineering journey, production backend systems, load testing, and performance optimization.",
+      "2+ years building production Node.js/TypeScript backend systems, RBAC APIs, Redis caching, and load testing.",
     metadata: {
       title: "Experience",
       description:
-        "Sandeep Maharjan's professional journey, backend achievements, and experience timeline.",
+        "Sandeep Maharjan's backend and full-stack engineering experience at Gripas Marketing and AGI InfoTech.",
     },
   },
   education: {
     title: "Education, Certifications & References",
     description:
-      "Academic degree in CSIT, TechAxis Software QA training, certifications, and industry mentor reference.",
+      "B.Sc. CSIT degree, TechAxis Software QA training, achievements, and verified mentor reference.",
     metadata: {
       title: "Education, Certifications & References",
       description:
-        "Sandeep Maharjan's academic qualifications, TechAxis QA training, achievements, and QA mentor reference from Cedar Gate Technologies.",
+        "Sandeep Maharjan's academic qualifications, TechAxis QA training, achievements, and QA mentor reference.",
     },
   },
   contact: {
     title: "Contact",
     description:
-      "Let's connect — open to Software QA, Automation Testing, and Backend Developer opportunities.",
+      "Let's connect — open to Backend Developer, Full-Stack, and Software QA opportunities.",
     metadata: {
       title: "Contact",
       description:
-        "Contact Sandeep Maharjan for Software QA and Backend Developer opportunities.",
+        "Contact Sandeep Maharjan for Backend Developer, Full-Stack, and Software QA opportunities.",
     },
   },
   contributions: {
@@ -82,7 +82,7 @@ export const pagesConfig: PagesConfig = {
   resume: {
     title: "Resume",
     description:
-      "Sandeep Maharjan's resume — Software QA & Automation Testing | Backend Developer.",
+      "Sandeep Maharjan's resume — Backend Developer | Full-Stack & Software QA.",
     metadata: {
       title: "Resume",
       description: "Sandeep Maharjan's resume.",

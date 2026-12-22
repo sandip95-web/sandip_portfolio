@@ -1,9 +1,9 @@
 import { Icons } from "@/components/common/icons";
 
 export type SkillCategory =
-  | "QA & Automation"
   | "Backend Development"
-  | "Tools & Workflow";
+  | "Tools & Workflow"
+  | "QA & Automation";
 
 export interface skillsInterface {
   name: string;
@@ -14,61 +14,11 @@ export interface skillsInterface {
 }
 
 export const skillsUnsorted: skillsInterface[] = [
-  // QA & Testing
-  {
-    name: "Playwright Automation",
-    description:
-      "Automated functional testing using Playwright and TypeScript with Page Object Model (POM), assertions, and reusable page structures.",
-    rating: 5,
-    icon: Icons.playwright,
-    category: "QA & Automation",
-  },
-  {
-    name: "Manual Testing & STLC",
-    description:
-      "Functional testing, requirement analysis, test plans, test scenarios, test cases, RTM, Equivalence Partitioning, and Boundary Value Analysis.",
-    rating: 5,
-    icon: Icons.shieldCheck,
-    category: "QA & Automation",
-  },
-  {
-    name: "API Testing & Validation",
-    description:
-      "REST API testing, HTTP status codes, request/response validation, auth token handling, JSON schemas, and endpoint contract verification.",
-    rating: 5,
-    icon: Icons.testTube,
-    category: "QA & Automation",
-  },
-  {
-    name: "Apache JMeter",
-    description:
-      "Performance testing, load testing, concurrent user simulation, response time tracking, and system bottleneck analysis.",
-    rating: 4,
-    icon: Icons.jmeter,
-    category: "QA & Automation",
-  },
-  {
-    name: "Jira & Defect Management",
-    description:
-      "Defect reporting, severity and priority classification, Bug Life Cycle management, sprint coordination, and traceability in Jira.",
-    rating: 4,
-    icon: Icons.jira,
-    category: "QA & Automation",
-  },
-  {
-    name: "Google Sheets for QA",
-    description:
-      "Authoring comprehensive Test Plans, Test Case suites, execution logs, and Requirements Traceability Matrices (RTM).",
-    rating: 4,
-    icon: Icons.spreadsheet,
-    category: "QA & Automation",
-  },
-
   // Backend & Core Engineering
   {
     name: "Node.js",
     description:
-      "2+ years building high-performance, asynchronous backend services, business logic, and production APIs.",
+      "2+ years building production REST APIs, asynchronous services, and business logic serving 200+ cafes and enterprise CRMs.",
     rating: 5,
     icon: Icons.nodejs,
     category: "Backend Development",
@@ -76,7 +26,7 @@ export const skillsUnsorted: skillsInterface[] = [
   {
     name: "Express.js",
     description:
-      "Architecting secure RESTful endpoints, modular middleware, centralized error handling, and RBAC authentication.",
+      "Architecting modular RESTful endpoints, centralized error handling, authentication, authorization, and RBAC.",
     rating: 5,
     icon: Icons.express,
     category: "Backend Development",
@@ -84,7 +34,7 @@ export const skillsUnsorted: skillsInterface[] = [
   {
     name: "TypeScript",
     description:
-      "Type-safe development across backend architectures, test automation suites, schemas, and modern web applications.",
+      "Type-safe development across backend architectures, API schemas, full-stack apps, and Playwright test suites.",
     rating: 5,
     icon: Icons.typescript,
     category: "Backend Development",
@@ -92,7 +42,7 @@ export const skillsUnsorted: skillsInterface[] = [
   {
     name: "JavaScript",
     description:
-      "Core foundation across modern JavaScript runtimes, browser automation, async flows, and server systems.",
+      "Core foundation across Node.js backends, React/Next.js frontends, async flows, and browser automation.",
     rating: 5,
     icon: Icons.javascript,
     category: "Backend Development",
@@ -100,15 +50,23 @@ export const skillsUnsorted: skillsInterface[] = [
   {
     name: "MongoDB & Mongoose",
     description:
-      "Schema design, complex aggregations, indexing, document relationships, and data modeling for scalable production apps.",
+      "Schema design, aggregations, indexing, document relationships, and data modeling for production apps.",
     rating: 5,
     icon: Icons.mongodb,
     category: "Backend Development",
   },
   {
+    name: "REST APIs & RBAC",
+    description:
+      "Design and implementation of secure RESTful services with Authentication, Authorization, RBAC, and Zod validation.",
+    rating: 5,
+    icon: Icons.link,
+    category: "Backend Development",
+  },
+  {
     name: "PostgreSQL & SQL",
     description:
-      "Relational database design, query optimization, data normalization, ACID compliance, and ORM integration.",
+      "Relational database design, SQL queries, data normalization, and Prisma ORM integration.",
     rating: 4,
     icon: Icons.postgresql,
     category: "Backend Development",
@@ -116,65 +74,49 @@ export const skillsUnsorted: skillsInterface[] = [
   {
     name: "Redis & BullMQ",
     description:
-      "In-memory caching and distributed background queues to eliminate performance bottlenecks and improve response times.",
+      "In-memory caching and background job queues to eliminate bottlenecks and speed up API responses.",
     rating: 4,
     icon: Icons.redis,
     category: "Backend Development",
   },
   {
-    name: "REST APIs",
+    name: "Stripe Integration",
     description:
-      "Design, documentation, and implementation of robust RESTful services with strict status codes and JSON payloads.",
-    rating: 5,
-    icon: Icons.link,
-    category: "Backend Development",
-  },
-  {
-    name: "GraphQL",
-    description:
-      "Declarative API querying, custom schemas, resolvers, and efficient data retrieval.",
+      "Implementing payment flows, checkout sessions, and transaction handling in Node.js backends.",
     rating: 4,
-    icon: Icons.graphql,
+    icon: Icons.billing,
     category: "Backend Development",
   },
   {
     name: "NestJS",
     description:
-      "Enterprise modular architecture with TypeScript, dependency injection, and scalable service design.",
+      "Structured TypeScript backend architecture with dependency injection and modular service design.",
     rating: 4,
     icon: Icons.nestjs,
     category: "Backend Development",
   },
   {
-    name: "Django & Python",
-    description:
-      "Python scripting, backend endpoints, data processing, and automation utilities.",
-    rating: 4,
-    icon: Icons.python,
-    category: "Backend Development",
-  },
-  {
-    name: "C Programming",
-    description:
-      "Procedural programming foundations, memory management concepts, and low-level system understanding.",
-    rating: 3,
-    icon: Icons.cLang,
-    category: "Backend Development",
-  },
-  {
     name: "Prisma & Zod",
     description:
-      "Type-safe ORM modeling, database migrations, and runtime schema validation for API integrity.",
+      "Type-safe ORM modeling, migrations, and runtime schema validation for API integrity.",
     rating: 4,
     icon: Icons.prisma,
     category: "Backend Development",
   },
+  {
+    name: "GraphQL & Django",
+    description:
+      "Working knowledge of GraphQL schemas/resolvers, Python scripting, and basic Django backends.",
+    rating: 3,
+    icon: Icons.graphql,
+    category: "Backend Development",
+  },
 
-  // Frontend & DevOps Tools
+  // Frontend, CI/CD & Tools
   {
     name: "React.js & Next.js",
     description:
-      "Component-based UI development, client/server rendering, state management, and full-stack integration.",
+      "Building responsive full-stack web interfaces, admin dashboards, and SSR/App Router applications.",
     rating: 4,
     icon: Icons.react,
     category: "Tools & Workflow",
@@ -182,7 +124,7 @@ export const skillsUnsorted: skillsInterface[] = [
   {
     name: "HTML 5 & CSS 3",
     description:
-      "Semantic HTML markup, responsive web styling, and modern UI implementation.",
+      "Semantic markup, responsive layouts, Tailwind CSS styling, and clean UI implementation.",
     rating: 4,
     icon: Icons.html5,
     category: "Tools & Workflow",
@@ -190,18 +132,84 @@ export const skillsUnsorted: skillsInterface[] = [
   {
     name: "Git, GitHub & GitLab",
     description:
-      "Branching strategies, pull requests, automated CI/CD workflows, test tracking, and collaborative version control.",
+      "Branching workflows, pull requests, code reviews, and collaborative version control.",
     rating: 4,
     icon: Icons.git,
     category: "Tools & Workflow",
   },
   {
+    name: "GitHub Actions (CI/CD)",
+    description:
+      "Automating build checks, lint pipelines, and continuous integration workflows.",
+    rating: 4,
+    icon: Icons.gitBranch,
+    category: "Tools & Workflow",
+  },
+  {
     name: "Docker",
     description:
-      "Containerizing backend services and testing environments for reproducible local and staging setups.",
+      "Working knowledge containerizing backend services and reproducible local environments.",
     rating: 3,
     icon: Icons.docker,
     category: "Tools & Workflow",
+  },
+
+  // QA & Automation
+  {
+    name: "Playwright Automation",
+    description:
+      "Automated functional tests using Playwright and TypeScript with Page Object Model (POM) and reusable test data.",
+    rating: 5,
+    icon: Icons.playwright,
+    category: "QA & Automation",
+  },
+  {
+    name: "Manual Testing & STLC",
+    description:
+      "Exploratory testing, SDLC/STLC, test plans, test scenarios, test cases, RTM, Equivalence Partitioning, and BVA.",
+    rating: 5,
+    icon: Icons.shieldCheck,
+    category: "QA & Automation",
+  },
+  {
+    name: "API Testing & Postman",
+    description:
+      "REST API validation, HTTP status codes, auth tokens, JSON payloads, and endpoint verification.",
+    rating: 5,
+    icon: Icons.postman,
+    category: "QA & Automation",
+  },
+  {
+    name: "Apache JMeter",
+    description:
+      "Load testing, concurrent traffic simulation, response time tracking, and bottleneck analysis.",
+    rating: 4,
+    icon: Icons.jmeter,
+    category: "QA & Automation",
+  },
+  {
+    name: "Zephyr & Jira",
+    description:
+      "Test case management, test cycles, execution reporting in Zephyr, and defect tracking in Jira.",
+    rating: 4,
+    icon: Icons.jira,
+    category: "QA & Automation",
+  },
+  {
+    name: "Cypress",
+    description:
+      "End-to-end browser testing fundamentals and UI workflow verification.",
+    rating: 4,
+    icon: Icons.testTube,
+    category: "QA & Automation",
+  },
+  {
+    name: "Google Sheets for QA",
+    description:
+      "Documenting test plans, test cases, execution logs, and Requirements Traceability Matrices (RTM).",
+    rating: 4,
+    icon: Icons.spreadsheet,
+    category: "QA & Automation",
   },
 ];
 
@@ -210,10 +218,10 @@ export const skills = skillsUnsorted
   .sort((a, b) => b.rating - a.rating);
 
 export const featuredSkills = [
-  skillsUnsorted.find((s) => s.name === "Playwright Automation")!,
-  skillsUnsorted.find((s) => s.name === "Manual Testing & STLC")!,
-  skillsUnsorted.find((s) => s.name === "API Testing & Validation")!,
   skillsUnsorted.find((s) => s.name === "Node.js")!,
   skillsUnsorted.find((s) => s.name === "TypeScript")!,
-  skillsUnsorted.find((s) => s.name === "Apache JMeter")!,
+  skillsUnsorted.find((s) => s.name === "Express.js")!,
+  skillsUnsorted.find((s) => s.name === "MongoDB & Mongoose")!,
+  skillsUnsorted.find((s) => s.name === "Playwright Automation")!,
+  skillsUnsorted.find((s) => s.name === "React.js & Next.js")!,
 ];
